@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["main"]};
+window.SIDEBAR_ITEMS = {"constant":["BIND_ENV","DEFAULT_BIND"],"fn":["bind_address","foodtech_http_kernel","health_json_body","product_root"],"struct":["HealthResponse"]};
