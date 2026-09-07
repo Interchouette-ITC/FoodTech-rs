@@ -8,7 +8,7 @@ FOODTECH_BIND ?= 127.0.0.1:8080
 DATABASE_URL ?= postgres://foodtech:foodtech@127.0.0.1:5433/foodtech
 COMPOSE ?= docker compose -f docker/compose.yml
 
-.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check run-api db-up db-down db-wait db-migrate db-seed ci
+.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check run-api shop-angular db-up db-down db-wait db-migrate db-seed ci
 
 .DEFAULT_GOAL := help
 
@@ -22,6 +22,7 @@ help:
 	@echo "  make audit          cargo audit"
 	@echo "  make deny           cargo deny check"
 	@echo "  make run-api        Serenade listen on FOODTECH_BIND ($(FOODTECH_BIND))"
+	@echo "  make shop-angular   ng serve public shop (port 4242)"
 	@echo "  make db-up          start local Postgres (compose, host :5433)"
 	@echo "  make db-down        stop local Postgres"
 	@echo "  make db-migrate     apply SQLx migrations"
@@ -84,6 +85,9 @@ doc-clean:
 
 run-api:
 	FOODTECH_BIND=$(FOODTECH_BIND) $(CARGO) run -p foodtech-api
+
+shop-angular:
+	npm --prefix shops/angular start
 
 db-up:
 	$(COMPOSE) up -d
