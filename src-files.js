@@ -1,2 +1,2 @@
-createSrcSidebar('[["foodtech",["",[],["bundle.rs","lib.rs"]]],["foodtech_api",["",[],["health.rs","http_front.rs","lib.rs"]]],["foodtech_domain",["",[],["lib.rs"]]],["foodtech_migrate",["",[],["migrate.rs"]]],["foodtech_persist",["",[],["lib.rs"]]],["foodtech_seed",["",[],["seed.rs"]]]]');
-//{"start":19,"fragment_lengths":[43,64,39,44,40,38]}
+createSrcSidebar('[["foodtech",["",[],["bundle.rs","lib.rs"]]],["foodtech_api",["",[],["auth.rs","health.rs","http_front.rs","lib.rs"]]],["foodtech_domain",["",[],["lib.rs"]]],["foodtech_migrate",["",[],["migrate.rs"]]],["foodtech_persist",["",[],["auth.rs","lib.rs"]]],["foodtech_seed",["",[],["seed.rs"]]]]');
+//{"start":19,"fragment_lengths":[43,74,39,44,50,38]}

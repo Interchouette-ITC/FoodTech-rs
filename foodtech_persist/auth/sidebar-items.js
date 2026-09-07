@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["SESSION_TTL_SECS"],"fn":["create_session","find_user_by_email","find_user_by_id","hash_password","register_user","resolve_session","revoke_session","token_hash","verify_password"],"struct":["AuthUser"]};
