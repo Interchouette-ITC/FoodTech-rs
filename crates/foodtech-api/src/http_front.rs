@@ -13,6 +13,11 @@ use crate::contact::handle_contact_create;
 use crate::equipment::{handle_equipment_detail, handle_equipment_list};
 use crate::health::health_json_body;
 use crate::lookups::handle_lookups;
+use crate::me_equipment::{
+    handle_me_equipment_create, handle_me_equipment_delete, handle_me_equipment_duplicate,
+    handle_me_equipment_get, handle_me_equipment_image_add, handle_me_equipment_image_delete,
+    handle_me_equipment_list, handle_me_equipment_update,
+};
 use crate::openapi::openapi_json_response;
 
 /// Environment variable for the API listen address.
@@ -31,6 +36,14 @@ const EQUIPMENT_LIST_ROUTE: &str = "equipment_list";
 const EQUIPMENT_DETAIL_ROUTE: &str = "equipment_detail";
 const LOOKUPS_ROUTE: &str = "lookups";
 const CONTACT_CREATE_ROUTE: &str = "contact_create";
+const ME_EQUIPMENT_LIST_ROUTE: &str = "me_equipment_list";
+const ME_EQUIPMENT_CREATE_ROUTE: &str = "me_equipment_create";
+const ME_EQUIPMENT_GET_ROUTE: &str = "me_equipment_get";
+const ME_EQUIPMENT_UPDATE_ROUTE: &str = "me_equipment_update";
+const ME_EQUIPMENT_DELETE_ROUTE: &str = "me_equipment_delete";
+const ME_EQUIPMENT_DUPLICATE_ROUTE: &str = "me_equipment_duplicate";
+const ME_EQUIPMENT_IMAGE_ADD_ROUTE: &str = "me_equipment_image_add";
+const ME_EQUIPMENT_IMAGE_DELETE_ROUTE: &str = "me_equipment_image_delete";
 
 /// Resolves the listen address from [`BIND_ENV`] or [`DEFAULT_BIND`].
 #[must_use]
@@ -119,6 +132,54 @@ fn build_matcher() -> UrlMatcher {
         "/v1/contact-requests",
         Method::Post,
     );
+    add_route(
+        &mut collection,
+        ME_EQUIPMENT_LIST_ROUTE,
+        "/v1/me/equipment",
+        Method::Get,
+    );
+    add_route(
+        &mut collection,
+        ME_EQUIPMENT_CREATE_ROUTE,
+        "/v1/me/equipment",
+        Method::Post,
+    );
+    add_route(
+        &mut collection,
+        ME_EQUIPMENT_DUPLICATE_ROUTE,
+        "/v1/me/equipment/{id}/duplicate",
+        Method::Post,
+    );
+    add_route(
+        &mut collection,
+        ME_EQUIPMENT_IMAGE_ADD_ROUTE,
+        "/v1/me/equipment/{id}/images",
+        Method::Post,
+    );
+    add_route(
+        &mut collection,
+        ME_EQUIPMENT_IMAGE_DELETE_ROUTE,
+        "/v1/me/equipment/{id}/images/{image_id}",
+        Method::Delete,
+    );
+    add_route(
+        &mut collection,
+        ME_EQUIPMENT_GET_ROUTE,
+        "/v1/me/equipment/{id}",
+        Method::Get,
+    );
+    add_route(
+        &mut collection,
+        ME_EQUIPMENT_UPDATE_ROUTE,
+        "/v1/me/equipment/{id}",
+        Method::Put,
+    );
+    add_route(
+        &mut collection,
+        ME_EQUIPMENT_DELETE_ROUTE,
+        "/v1/me/equipment/{id}",
+        Method::Delete,
+    );
     UrlMatcher::new(collection)
 }
 
@@ -149,8 +210,40 @@ async fn dispatch(
         }
         LOOKUPS_ROUTE => Ok(handle_lookups(pool).await),
         CONTACT_CREATE_ROUTE => Ok(handle_contact_create(pool, request.body()).await),
+        ME_EQUIPMENT_LIST_ROUTE => Ok(handle_me_equipment_list(pool, request).await),
+        ME_EQUIPMENT_CREATE_ROUTE => Ok(handle_me_equipment_create(pool, request).await),
+        ME_EQUIPMENT_GET_ROUTE => {
+            let id = parse_i32_param(hit.parameters().get("id").map(String::as_str))?;
+            Ok(handle_me_equipment_get(pool, request, id).await)
+        }
+        ME_EQUIPMENT_UPDATE_ROUTE => {
+            let id = parse_i32_param(hit.parameters().get("id").map(String::as_str))?;
+            Ok(handle_me_equipment_update(pool, request, id).await)
+        }
+        ME_EQUIPMENT_DELETE_ROUTE => {
+            let id = parse_i32_param(hit.parameters().get("id").map(String::as_str))?;
+            Ok(handle_me_equipment_delete(pool, request, id).await)
+        }
+        ME_EQUIPMENT_DUPLICATE_ROUTE => {
+            let id = parse_i32_param(hit.parameters().get("id").map(String::as_str))?;
+            Ok(handle_me_equipment_duplicate(pool, request, id).await)
+        }
+        ME_EQUIPMENT_IMAGE_ADD_ROUTE => {
+            let id = parse_i32_param(hit.parameters().get("id").map(String::as_str))?;
+            Ok(handle_me_equipment_image_add(pool, request, id).await)
+        }
+        ME_EQUIPMENT_IMAGE_DELETE_ROUTE => {
+            let id = parse_i32_param(hit.parameters().get("id").map(String::as_str))?;
+            let image_id = parse_i32_param(hit.parameters().get("image_id").map(String::as_str))?;
+            Ok(handle_me_equipment_image_delete(pool, request, id, image_id).await)
+        }
         other => Ok(Response::text(404, format!("no handler for route {other}"))),
     }
+}
+
+fn parse_i32_param(raw: Option<&str>) -> Result<i32, serenade_http::HttpError> {
+    raw.and_then(|value| value.parse().ok())
+        .ok_or_else(|| serenade_http::HttpError::bad_request("invalid id"))
 }
 
 fn healthz_response() -> Response {
