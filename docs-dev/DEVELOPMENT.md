@@ -43,12 +43,12 @@ postgres://foodtech:foodtech@127.0.0.1:5432/foodtech
 docker compose -f docker/compose.yml up -d
 ```
 
-## UI shops (when wired)
+## UI apps (when wired)
 
 ```bash
 # API on :8080 (make run-api)
-# Angular shop: shops/angular (ng serve + proxy)
-# Leptos shop: shops/leptos (Trunk + /api proxy)
+# Shop:  shops/angular  (ng serve + proxy /api)
+# Admin: admin/angular  (ng serve + proxy /api)
 ```
 
 Framework: [Serenade](https://github.com/Interchouette-ITC/Serenade).

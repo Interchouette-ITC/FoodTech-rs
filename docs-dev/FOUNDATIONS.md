@@ -27,11 +27,12 @@ See also: [KERNEL.md](https://github.com/Interchouette-ITC/Serenade/blob/dev/doc
 - Today: `GET /healthz` via Serenade listen
 - OpenAPI via utoipa later; committed dump `openapi/openapi.json`
 
-## UI tracks
+## UI (Angular only)
 
-| Track | Path | Notes |
+| App | Path | Role |
 | --- | --- | --- |
-| Angular | `shops/angular/` | CSR shop + admin screens (scaffold next) |
-| Leptos | `shops/leptos/` | CSR shop (Trunk); **not** rangular |
+| Shop | `shops/angular/` | Public catalog, auth, my equipment, contact |
+| Admin | `admin/angular/` | Lookups, users, contact-request management |
 
-Both consume the same Serenade-backed API.
+Leptos / rangular are out of scope for now. Both Angular apps consume the same
+Serenade-backed API.

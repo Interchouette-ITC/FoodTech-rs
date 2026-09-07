@@ -1,7 +1,7 @@
 # FoodTech-rs
 
 <p align="center">
-  <strong>Equipment marketplace API and dual UI shops in Rust.</strong>
+  <strong>Equipment marketplace API with Angular shop and admin.</strong>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@ Inspired by the equipment marketplace originally built as
 [Pavelito113/FoodTech](https://github.com/Pavelito113/FoodTech) (ASP.NET).
 
 **Status today:** Serenade kernel boot + Actix listen with `GET /healthz`.
-Catalog/auth domains and the Angular / Leptos shops are not shipped yet.
+Catalog/auth domains and the Angular shop / admin apps are not scaffolded yet.
 
 ## What you get today
 
@@ -68,8 +68,8 @@ crates/foodtech-api/       HTTP API (Serenade listen)
 config/packages/           Serenade package config
 db/seeds/                  idempotent SQL seeds
 openapi/                   committed OpenAPI dump
-shops/angular/             Angular CSR shop (scaffold next)
-shops/leptos/              Leptos CSR shop (scaffold next)
+shops/angular/             public shop (Angular CSR)
+admin/angular/             admin back-office (Angular CSR)
 docker/                    local Postgres compose
 docs/                      product docs (this hub)
 docs-dev/                  developer notes

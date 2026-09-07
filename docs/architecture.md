@@ -15,13 +15,13 @@ foodtech-api (bin)
 Framework docs: [Serenade KERNEL](https://github.com/Interchouette-ITC/Serenade/blob/dev/docs-dev/KERNEL.md),
 [BUNDLES](https://github.com/Interchouette-ITC/Serenade/blob/dev/docs-dev/BUNDLES.md).
 
-## Intended path (shops not shipped)
+## Intended path (Angular apps not scaffolded yet)
 
 ```text
-Browser Angular shop          Browser Leptos CSR shop
-  │  proxy /api → API           │  Trunk proxy /api → API
-  └─────────────┬───────────────┘
-                ▼
+shops/angular (public)          admin/angular (back-office)
+  │  proxy /api → API             │  proxy /api → API
+  └───────────────┬───────────────┘
+                  ▼
 foodtech-api (Actix + Serenade AsyncHttpKernel)
   │  bearer auth (serenade-security + app user store)
   ▼
@@ -32,15 +32,15 @@ foodtech-persist (SQLx + Postgres)
 foodtech-domain (pure types)
 ```
 
-Both UIs call the same `/v1/…` OpenAPI surface. No rangular in this product.
+Shop and admin are both Angular; they share one OpenAPI `/v1/…` surface.
 
 ## Boundaries
 
-| Crate | May depend on |
+| Crate / app | May depend on |
 | --- | --- |
 | `foodtech-domain` | serde only |
 | `foodtech-persist` | domain + SQLx |
 | `foodtech` | domain, persist, [Serenade](https://github.com/Interchouette-ITC/Serenade) |
 | `foodtech-api` | foodtech + Serenade HTTP adapters |
 | `shops/angular` | Angular only (calls HTTP) |
-| `shops/leptos` | Leptos CSR only (calls HTTP) |
+| `admin/angular` | Angular only (calls HTTP) |

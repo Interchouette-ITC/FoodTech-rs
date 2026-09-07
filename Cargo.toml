@@ -7,7 +7,7 @@ members = [
 ]
 exclude = [
     "shops/angular",
-    "shops/leptos",
+    "admin/angular",
 ]
 resolver = "3"
 

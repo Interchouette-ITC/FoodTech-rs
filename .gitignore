@@ -14,8 +14,8 @@ coverage/
 # UI shops
 shops/angular/node_modules/
 shops/angular/dist/
-shops/leptos/dist/
-shops/leptos/target/
+admin/angular/node_modules/
+admin/angular/dist/
 
 # Uploaded equipment images (local)
 /uploads/

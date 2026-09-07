@@ -1,6 +1,5 @@
 # Templates
 
-Shared markup / assets for shop fronts when needed.
+Optional shared assets for Angular apps when needed.
 
-FoodTech-rs UI tracks are **Angular** (`shops/angular`) and **Leptos**
-(`shops/leptos`). This product does not use rangular.
+UI apps: **`shops/angular`** (public) and **`admin/angular`** (back-office).
