@@ -66,7 +66,18 @@ POST /v1/contact-requests
 GET  /openapi.json
 ```
 
-Regenerate the committed OpenAPI dump with `make openapi`.
+Regenerate the committed OpenAPI dump with `make openapi` (validates
+`openapi/openapi.json`).
+
+Authenticated owner equipment:
+
+```text
+GET/POST    /v1/me/equipment
+GET/PUT/DELETE /v1/me/equipment/{id}
+POST        /v1/me/equipment/{id}/duplicate
+POST        /v1/me/equipment/{id}/images
+DELETE      /v1/me/equipment/{id}/images/{image_id}
+```
 
 ## UI apps (when wired)
 

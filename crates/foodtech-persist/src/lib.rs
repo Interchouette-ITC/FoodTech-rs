@@ -2,6 +2,7 @@
 
 pub mod auth;
 pub mod catalog;
+pub mod me_equipment;
 
 use sqlx::postgres::PgPool;
 use sqlx::postgres::PgPoolOptions;
@@ -35,6 +36,9 @@ pub enum PersistError {
     /// Requested row was not found.
     #[error("{0}")]
     NotFound(String),
+    /// Invalid input relative to persisted data.
+    #[error("{0}")]
+    Invalid(String),
 }
 
 /// Applies embedded `SQLx` migrations against the given pool.
