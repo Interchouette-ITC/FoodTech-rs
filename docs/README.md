@@ -21,7 +21,8 @@ Inspired by the equipment marketplace originally built as
 
 **Status today:** Serenade API with health, auth, public catalog, owner
 `/v1/me/equipment` CRUD, and staff `/v1/admin/*` (lookups, users, contact
-requests). Angular apps are not scaffolded yet.
+requests). Public Angular shop under `shops/angular` (catalog, auth, contact,
+my equipment). Admin Angular app not scaffolded yet.
 
 ## What you get today
 
