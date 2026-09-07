@@ -7,6 +7,7 @@ mod health;
 mod http_front;
 mod listen;
 mod lookups;
+mod me_equipment;
 mod openapi;
 mod response;
 

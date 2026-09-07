@@ -10,9 +10,11 @@ fn main() -> ExitCode {
         eprintln!("openapi version missing or unexpected");
         return ExitCode::FAILURE;
     }
-    if doc["paths"]["/v1/equipment"].is_null() {
-        eprintln!("missing /v1/equipment path");
-        return ExitCode::FAILURE;
+    for path in ["/v1/equipment", "/v1/me/equipment"] {
+        if doc["paths"][path].is_null() {
+            eprintln!("missing {path} path");
+            return ExitCode::FAILURE;
+        }
     }
     println!("openapi/openapi.json ok");
     ExitCode::SUCCESS
