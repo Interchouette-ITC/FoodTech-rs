@@ -9,7 +9,11 @@ use serenade_http::{
 use sqlx::PgPool;
 
 use crate::auth::{attach_bearer, handle_login, handle_logout, handle_me, handle_register};
+use crate::contact::handle_contact_create;
+use crate::equipment::{handle_equipment_detail, handle_equipment_list};
 use crate::health::health_json_body;
+use crate::lookups::handle_lookups;
+use crate::openapi::openapi_json_response;
 
 /// Environment variable for the API listen address.
 pub const BIND_ENV: &str = "FOODTECH_BIND";
@@ -18,10 +22,15 @@ pub const BIND_ENV: &str = "FOODTECH_BIND";
 pub const DEFAULT_BIND: &str = "127.0.0.1:8080";
 
 const HEALTHZ_ROUTE: &str = "healthz";
+const OPENAPI_ROUTE: &str = "openapi";
 const AUTH_REGISTER_ROUTE: &str = "auth_register";
 const AUTH_LOGIN_ROUTE: &str = "auth_login";
 const AUTH_LOGOUT_ROUTE: &str = "auth_logout";
 const AUTH_ME_ROUTE: &str = "auth_me";
+const EQUIPMENT_LIST_ROUTE: &str = "equipment_list";
+const EQUIPMENT_DETAIL_ROUTE: &str = "equipment_detail";
+const LOOKUPS_ROUTE: &str = "lookups";
+const CONTACT_CREATE_ROUTE: &str = "contact_create";
 
 /// Resolves the listen address from [`BIND_ENV`] or [`DEFAULT_BIND`].
 #[must_use]
@@ -41,7 +50,7 @@ pub fn product_root() -> PathBuf {
     std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
 }
 
-/// Builds the Serenade HTTP kernel with health and auth routes.
+/// Builds the Serenade HTTP kernel with health, auth, and public catalog routes.
 #[must_use]
 pub fn foodtech_http_kernel(pool: PgPool) -> AsyncHttpKernel {
     let matcher = Arc::new(build_matcher());
@@ -52,11 +61,15 @@ pub fn foodtech_http_kernel(pool: PgPool) -> AsyncHttpKernel {
         let method = request.method();
         let path = request.path().to_owned();
         let body = request.body().to_vec();
-        let auth_header = request.headers().get("authorization").map(str::to_owned);
+        let headers: Vec<(String, String)> = request
+            .headers()
+            .iter()
+            .map(|(k, v)| (k.to_owned(), v.to_owned()))
+            .collect();
         box_future(async move {
             let mut request = Request::new(method, path);
-            if let Some(value) = auth_header {
-                request = request.with_header("authorization", value);
+            for (name, value) in headers {
+                request = request.with_header(name, value);
             }
             request = request.with_body(body);
             dispatch(&matcher, &pool, &mut request).await
@@ -66,38 +79,53 @@ pub fn foodtech_http_kernel(pool: PgPool) -> AsyncHttpKernel {
 
 fn build_matcher() -> UrlMatcher {
     let mut collection = RouteCollection::new();
-    collection
-        .add(Route::with_method(HEALTHZ_ROUTE, "/healthz", Method::Get))
-        .expect("healthz route");
-    collection
-        .add(Route::with_method(
-            AUTH_REGISTER_ROUTE,
-            "/v1/auth/register",
-            Method::Post,
-        ))
-        .expect("auth register route");
-    collection
-        .add(Route::with_method(
-            AUTH_LOGIN_ROUTE,
-            "/v1/auth/login",
-            Method::Post,
-        ))
-        .expect("auth login route");
-    collection
-        .add(Route::with_method(
-            AUTH_LOGOUT_ROUTE,
-            "/v1/auth/logout",
-            Method::Post,
-        ))
-        .expect("auth logout route");
-    collection
-        .add(Route::with_method(
-            AUTH_ME_ROUTE,
-            "/v1/auth/me",
-            Method::Get,
-        ))
-        .expect("auth me route");
+    add_route(&mut collection, HEALTHZ_ROUTE, "/healthz", Method::Get);
+    add_route(&mut collection, OPENAPI_ROUTE, "/openapi.json", Method::Get);
+    add_route(
+        &mut collection,
+        AUTH_REGISTER_ROUTE,
+        "/v1/auth/register",
+        Method::Post,
+    );
+    add_route(
+        &mut collection,
+        AUTH_LOGIN_ROUTE,
+        "/v1/auth/login",
+        Method::Post,
+    );
+    add_route(
+        &mut collection,
+        AUTH_LOGOUT_ROUTE,
+        "/v1/auth/logout",
+        Method::Post,
+    );
+    add_route(&mut collection, AUTH_ME_ROUTE, "/v1/auth/me", Method::Get);
+    add_route(
+        &mut collection,
+        EQUIPMENT_LIST_ROUTE,
+        "/v1/equipment",
+        Method::Get,
+    );
+    add_route(
+        &mut collection,
+        EQUIPMENT_DETAIL_ROUTE,
+        "/v1/equipment/{key}",
+        Method::Get,
+    );
+    add_route(&mut collection, LOOKUPS_ROUTE, "/v1/lookups", Method::Get);
+    add_route(
+        &mut collection,
+        CONTACT_CREATE_ROUTE,
+        "/v1/contact-requests",
+        Method::Post,
+    );
     UrlMatcher::new(collection)
+}
+
+fn add_route(collection: &mut RouteCollection, name: &str, path: &str, method: Method) {
+    collection
+        .add(Route::with_method(name, path, method))
+        .unwrap_or_else(|error| panic!("failed to register route {name}: {error}"));
 }
 
 async fn dispatch(
@@ -109,10 +137,18 @@ async fn dispatch(
     let hit = matcher.match_request(request.method(), request.path())?;
     match hit.route_name() {
         HEALTHZ_ROUTE => Ok(healthz_response()),
+        OPENAPI_ROUTE => Ok(openapi_json_response()),
         AUTH_REGISTER_ROUTE => Ok(handle_register(pool, request.body()).await),
         AUTH_LOGIN_ROUTE => Ok(handle_login(pool, request.body()).await),
         AUTH_LOGOUT_ROUTE => Ok(handle_logout(pool, request).await),
         AUTH_ME_ROUTE => Ok(handle_me(pool, request).await),
+        EQUIPMENT_LIST_ROUTE => Ok(handle_equipment_list(pool, request).await),
+        EQUIPMENT_DETAIL_ROUTE => {
+            let key = hit.parameters().get("key").map_or("", String::as_str);
+            Ok(handle_equipment_detail(pool, key).await)
+        }
+        LOOKUPS_ROUTE => Ok(handle_lookups(pool).await),
+        CONTACT_CREATE_ROUTE => Ok(handle_contact_create(pool, request.body()).await),
         other => Ok(Response::text(404, format!("no handler for route {other}"))),
     }
 }
@@ -132,6 +168,7 @@ mod tests {
     use sqlx::postgres::PgPoolOptions;
 
     use crate::health::HealthResponse;
+    use crate::listen::app_with_query;
 
     fn test_pool() -> PgPool {
         PgPoolOptions::new()
@@ -143,7 +180,7 @@ mod tests {
     #[tokio::test]
     async fn healthz_via_serenade_kernel() {
         let kernel = web::Data::new(foodtech_http_kernel(test_pool()));
-        let app = actix_test::init_service(serenade_http_actix::app(kernel)).await;
+        let app = actix_test::init_service(app_with_query(kernel)).await;
         let req = actix_test::TestRequest::get().uri("/healthz").to_request();
         let resp = actix_test::call_service(&app, req).await;
         assert!(resp.status().is_success());
@@ -161,5 +198,15 @@ mod tests {
             .to_http_request();
         let resp = dispatch_async(&kernel, &req, web::Bytes::new()).await;
         assert_eq!(resp.status(), 200);
+    }
+
+    #[tokio::test]
+    async fn openapi_route_serves_json() {
+        let mut request = Request::new(Method::Get, "/openapi.json");
+        let resp = dispatch(&build_matcher(), &test_pool(), &mut request)
+            .await
+            .expect("ok");
+        assert_eq!(resp.status(), 200);
+        assert!(resp.body_str().is_some_and(|b| b.contains("FoodTech-rs")));
     }
 }

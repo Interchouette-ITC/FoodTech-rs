@@ -12,6 +12,8 @@ use serenade_security::{
 };
 use sqlx::PgPool;
 
+use crate::response::{json_error, json_ok};
+
 const MIN_PASSWORD_LEN: usize = 8;
 
 /// Register request body.
@@ -245,24 +247,6 @@ fn is_unique_violation(error: &sqlx::Error) -> bool {
 fn persist_error(error: &PersistError) -> Response {
     tracing::error!("persist error: {error}");
     json_error(500, "internal error")
-}
-
-fn json_ok<T: Serialize>(status: u16, body: &T) -> Response {
-    serde_json::to_vec(body).map_or_else(
-        |_| json_error(500, "serialize failed"),
-        |bytes| {
-            Response::new(status)
-                .with_header("content-type", "application/json")
-                .with_body(bytes)
-        },
-    )
-}
-
-fn json_error(status: u16, message: &str) -> Response {
-    let body = serde_json::json!({ "error": message });
-    Response::new(status)
-        .with_header("content-type", "application/json")
-        .with_body(body.to_string().into_bytes())
 }
 
 #[cfg(test)]

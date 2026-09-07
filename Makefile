@@ -106,10 +106,9 @@ db-seed: db-wait
 	DATABASE_URL=$(DATABASE_URL) $(CARGO) run -p foodtech-persist --bin foodtech-seed
 
 openapi:
-	@echo "OpenAPI generator not wired yet; placeholder at $(OPENAPI_OUT)"
+	$(CARGO) run -p foodtech-api --bin foodtech-openapi
 
-openapi-check:
+openapi-check: openapi
 	@test -f "$(OPENAPI_OUT)" || (echo "missing $(OPENAPI_OUT)"; exit 1)
-	@echo "openapi-check: placeholder present"
 
-ci: lint test doc
+ci: lint test doc openapi-check
