@@ -1,0 +1,2 @@
+createSrcSidebar('[["foodtech",["",[],["lib.rs"]]],["foodtech_api",["",[],["main.rs"]]],["foodtech_domain",["",[],["lib.rs"]]],["foodtech_persist",["",[],["lib.rs"]]]]');
+//{"start":19,"fragment_lengths":[31,37,39,40]}

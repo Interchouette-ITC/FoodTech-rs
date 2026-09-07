@@ -1,0 +1,1 @@
+rd_("hfoodtechlfoodtech_apiofoodtech_domainA`foodtech_persist")

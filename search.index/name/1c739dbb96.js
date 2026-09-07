@@ -1,0 +1,1 @@
+rd_("b()cstrdmaindunitfStringfbannerhfoodtechireferencelfoodtech_apilproduct_namemkernel_statusofoodtech_domainA`foodtech_persist")
