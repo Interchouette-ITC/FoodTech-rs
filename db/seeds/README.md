@@ -1,0 +1,2 @@
+-- Idempotent seed SQL for FoodTech-rs (lookups, admin user, sample listings).
+-- Populated when migrations land.

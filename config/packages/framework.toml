@@ -1,0 +1,5 @@
+# Serenade package config (framework scaffold).
+# Wired when foodtech::boot_kernel lands.
+
+[framework]
+# placeholder

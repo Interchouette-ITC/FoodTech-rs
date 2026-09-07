@@ -1,0 +1,29 @@
+[workspace]
+members = [
+    "crates/foodtech",
+    "crates/foodtech-domain",
+    "crates/foodtech-persist",
+    "crates/foodtech-api",
+]
+exclude = [
+    "shops/leptos-rangular",
+]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "OSL-3.0"
+version = "0.1.0"
+authors = ["Interchouette"]
+repository = "https://github.com/Interchouette-ITC/FoodTech-rs"
+rust-version = "1.85"
+
+[workspace.dependencies]
+foodtech = { path = "crates/foodtech", version = "0.1.0" }
+foodtech-domain = { path = "crates/foodtech-domain", version = "0.1.0" }
+foodtech-persist = { path = "crates/foodtech-persist", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
