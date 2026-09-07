@@ -1,6 +1,7 @@
 //! Serenade listen entry point for the FoodTech-rs HTTP API.
 
 use foodtech_api::{BIND_ENV, bind_address, foodtech_http_kernel, product_root};
+use foodtech_persist::pool_from_env;
 use serenade_http_actix::listen;
 use tracing::{info, warn};
 use tracing_subscriber::{EnvFilter, fmt};
@@ -37,9 +38,16 @@ async fn main() -> std::io::Result<()> {
         kernel.bundle_names(),
         foodtech::kernel_status()
     );
-    info!("health: http://{bind}/healthz");
 
-    let http_kernel = foodtech_http_kernel();
+    let pool = pool_from_env()
+        .await
+        .map_err(|error| std::io::Error::other(format!("database pool failed: {error}")))?;
+    info!("database pool ready");
+
+    info!("health: http://{bind}/healthz");
+    info!("auth: http://{bind}/v1/auth/{{register,login,logout,me}}");
+
+    let http_kernel = foodtech_http_kernel(pool);
     info!("listening on http://{bind} (Serenade listen)");
     let result = listen(bind.as_str(), http_kernel).await;
 

@@ -13,15 +13,20 @@ name = "foodtech-api"
 path = "src/main.rs"
 
 [dependencies]
+chrono = { workspace = true }
 foodtech = { workspace = true }
 foodtech-domain = { workspace = true }
+foodtech-persist = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 serenade-http = { workspace = true }
 serenade-http-actix = { workspace = true }
+serenade-security = { workspace = true }
+sqlx = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
+uuid = { workspace = true }
 
 [dev-dependencies]
 actix-web = "4"
