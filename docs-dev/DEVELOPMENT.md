@@ -31,16 +31,18 @@ Gitignored. Used by `gh` / GitHub MCP. Never commit.
 `FoodTech_ref/` is a local clone of the upstream C# app for behavior parity.
 It is gitignored and must not be pushed.
 
-## Database (when wired)
+## Database
 
-Default DSN (see `.env.example`):
+Default DSN (see `.env.example`; host port **5433**):
 
 ```text
-postgres://foodtech:foodtech@127.0.0.1:5432/foodtech
+postgres://foodtech:foodtech@127.0.0.1:5433/foodtech
 ```
 
 ```bash
-docker compose -f docker/compose.yml up -d
+make db-up
+make db-migrate
+make db-seed
 ```
 
 ## UI apps (when wired)
