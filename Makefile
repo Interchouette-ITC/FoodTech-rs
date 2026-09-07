@@ -5,8 +5,10 @@ CARGO ?= cargo +stable
 DOC_OUT ?= target/doc
 OPENAPI_OUT ?= openapi/openapi.json
 FOODTECH_BIND ?= 127.0.0.1:8080
+DATABASE_URL ?= postgres://foodtech:foodtech@127.0.0.1:5433/foodtech
+COMPOSE ?= docker compose -f docker/compose.yml
 
-.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check run-api ci
+.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check run-api db-up db-down db-wait db-migrate db-seed ci
 
 .DEFAULT_GOAL := help
 
@@ -20,6 +22,10 @@ help:
 	@echo "  make audit          cargo audit"
 	@echo "  make deny           cargo deny check"
 	@echo "  make run-api        Serenade listen on FOODTECH_BIND ($(FOODTECH_BIND))"
+	@echo "  make db-up          start local Postgres (compose, host :5433)"
+	@echo "  make db-down        stop local Postgres"
+	@echo "  make db-migrate     apply SQLx migrations"
+	@echo "  make db-seed        migrate + idempotent catalog/admin seed"
 	@echo "  make openapi        regenerate openapi/openapi.json (when wired)"
 	@echo "  make openapi-check  diff committed OpenAPI dump"
 	@echo "  make ci             lint + test + doc"
@@ -77,6 +83,26 @@ doc-clean:
 
 run-api:
 	FOODTECH_BIND=$(FOODTECH_BIND) $(CARGO) run -p foodtech-api
+
+db-up:
+	$(COMPOSE) up -d
+
+db-down:
+	$(COMPOSE) down
+
+db-wait:
+	@echo "waiting for Postgres at $(DATABASE_URL)"
+	@for i in 1 2 3 4 5 6 7 8 9 10; do \
+		PGPASSWORD=foodtech psql "$(DATABASE_URL)" -c 'select 1' >/dev/null 2>&1 && exit 0; \
+		sleep 1; \
+	done; \
+	echo "Postgres not ready"; exit 1
+
+db-migrate: db-wait
+	DATABASE_URL=$(DATABASE_URL) $(CARGO) run -p foodtech-persist --bin foodtech-migrate
+
+db-seed: db-wait
+	DATABASE_URL=$(DATABASE_URL) $(CARGO) run -p foodtech-persist --bin foodtech-seed
 
 openapi:
 	@echo "OpenAPI generator not wired yet; placeholder at $(OPENAPI_OUT)"
