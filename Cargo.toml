@@ -6,7 +6,8 @@ members = [
     "crates/foodtech-api",
 ]
 exclude = [
-    "shops/leptos-rangular",
+    "shops/angular",
+    "admin/angular",
 ]
 resolver = "3"
 
@@ -23,6 +24,21 @@ foodtech = { path = "crates/foodtech", version = "0.1.0" }
 foodtech-domain = { path = "crates/foodtech-domain", version = "0.1.0" }
 foodtech-persist = { path = "crates/foodtech-persist", version = "0.1.0" }
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = [
+    "env-filter",
+    "fmt",
+    "ansi",
+] }
+
+serenade-bundle = { git = "https://github.com/Interchouette-ITC/Serenade.git", branch = "dev" }
+serenade-config = { git = "https://github.com/Interchouette-ITC/Serenade.git", branch = "dev" }
+serenade-di = { git = "https://github.com/Interchouette-ITC/Serenade.git", branch = "dev" }
+serenade-http = { git = "https://github.com/Interchouette-ITC/Serenade.git", branch = "dev" }
+serenade-http-actix = { git = "https://github.com/Interchouette-ITC/Serenade.git", branch = "dev" }
+serenade-kernel = { git = "https://github.com/Interchouette-ITC/Serenade.git", branch = "dev" }
 
 [profile.release]
 lto = true

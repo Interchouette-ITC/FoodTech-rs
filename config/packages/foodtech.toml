@@ -1,5 +1,2 @@
-# FoodTech-rs product package config.
-# Wired when FoodtechBundle lands.
-
 [foodtech]
-# placeholder
+name = "FoodTech-rs"

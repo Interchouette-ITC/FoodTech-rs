@@ -1,7 +1,7 @@
 # FoodTech-rs
 
 <p align="center">
-  <strong>Equipment marketplace API and UI in Rust.</strong>
+  <strong>Equipment marketplace API with Angular shop and admin.</strong>
 </p>
 
 <p align="center">
@@ -10,21 +10,27 @@
 
 FoodTech-rs lists and manages industrial food equipment: public catalog with
 filters, authenticated listing CRUD, contact requests, and an admin area for
-lookups and users.
+lookups and users. The HTTP product kernel runs on
+[**Serenade**](https://github.com/Interchouette-ITC/Serenade)
+([docs](https://github.com/Interchouette-ITC/Serenade/tree/dev/docs-dev)).
 
 Canonical repo: [Interchouette-ITC/FoodTech-rs](https://github.com/Interchouette-ITC/FoodTech-rs).
 
-**Status today:** repository bed (workspace crates, docs, CI). Serenade HTTP
-listen, Postgres schema, and the Leptos/rangular shop are not shipped yet.
+Inspired by the equipment marketplace originally built as
+[Pavelito113/FoodTech](https://github.com/Pavelito113/FoodTech) (ASP.NET).
+
+**Status today:** Serenade kernel boot + Actix listen with `GET /healthz`.
+Catalog/auth domains and the Angular shop / admin apps are not scaffolded yet.
 
 ## What you get today
 
 | Piece | Role |
 | --- | --- |
+| [Serenade](https://github.com/Interchouette-ITC/Serenade) | Kernel, bundles, DI, Actix listen (`serenade-http-actix`) |
+| `foodtech` | Product bundle + `boot_kernel` |
 | `foodtech-domain` | Pure domain placeholder |
-| `foodtech-persist` | Persist facade placeholder (SQLx next) |
-| `foodtech` | Application kernel placeholder |
-| `foodtech-api` | CLI bed binary (`foodtech-api`) |
+| `foodtech-persist` | Persist facade placeholder (`SQLx` next) |
+| `foodtech-api` | HTTP binary: Serenade listen, `/healthz` |
 | Docs | Product hub, contributing, security |
 
 ## Quick start
@@ -33,14 +39,18 @@ listen, Postgres schema, and the Leptos/rangular shop are not shipped yet.
 git clone https://github.com/Interchouette-ITC/FoodTech-rs.git
 cd FoodTech-rs
 make ci
-cargo run -p foodtech-api
+make run-api
+# GET http://127.0.0.1:8080/healthz
 ```
+
+Serenade packages: [`../config/packages/`](../config/packages/). Framework overview:
+[Serenade README](https://github.com/Interchouette-ITC/Serenade#readme).
 
 ## Docs
 
 | Doc | Topic |
 | --- | --- |
-| [`architecture.md`](architecture.md) | Layout and intended request path |
+| [`architecture.md`](architecture.md) | Layout and Serenade request path |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Lint bar, Make targets, PR habits |
 | [`pull_request_template.md`](pull_request_template.md) | PR Summary + Test plan template |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Community standards |
@@ -51,15 +61,15 @@ cargo run -p foodtech-api
 ## Layout
 
 ```text
-crates/foodtech/           application kernel
+crates/foodtech/           Serenade application kernel
 crates/foodtech-domain/    domain types
 crates/foodtech-persist/   SQLx + migrations
-crates/foodtech-api/       HTTP API binary
-config/packages/           Serenade-style package config
+crates/foodtech-api/       HTTP API (Serenade listen)
+config/packages/           Serenade package config
 db/seeds/                  idempotent SQL seeds
 openapi/                   committed OpenAPI dump
-shops/leptos-rangular/     Leptos CSR + rangular UI (standalone)
-templates/                 rangular panels
+shops/angular/             public shop (Angular CSR)
+admin/angular/             admin back-office (Angular CSR)
 docker/                    local Postgres compose
 docs/                      product docs (this hub)
 docs-dev/                  developer notes

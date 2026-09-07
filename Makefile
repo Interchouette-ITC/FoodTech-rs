@@ -4,8 +4,9 @@ CLIPPY_FLAGS := -D warnings -D clippy::all -D clippy::pedantic -D clippy::nurser
 CARGO ?= cargo +stable
 DOC_OUT ?= target/doc
 OPENAPI_OUT ?= openapi/openapi.json
+FOODTECH_BIND ?= 127.0.0.1:8080
 
-.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check ci
+.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check run-api ci
 
 .DEFAULT_GOAL := help
 
@@ -18,6 +19,7 @@ help:
 	@echo "  make doc            rustdoc → docs/api-rust/"
 	@echo "  make audit          cargo audit"
 	@echo "  make deny           cargo deny check"
+	@echo "  make run-api        Serenade listen on FOODTECH_BIND ($(FOODTECH_BIND))"
 	@echo "  make openapi        regenerate openapi/openapi.json (when wired)"
 	@echo "  make openapi-check  diff committed OpenAPI dump"
 	@echo "  make ci             lint + test + doc"
@@ -72,6 +74,9 @@ doc-clean:
 		'' \
 		'Generate with `make doc`, then open [`index.html`](index.html).' \
 		> docs/api-rust/README.md
+
+run-api:
+	FOODTECH_BIND=$(FOODTECH_BIND) $(CARGO) run -p foodtech-api
 
 openapi:
 	@echo "OpenAPI generator not wired yet; placeholder at $(OPENAPI_OUT)"

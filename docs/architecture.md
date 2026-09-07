@@ -2,22 +2,26 @@
 
 ## Today
 
-The workspace is a **bed**: four crates compile and `make ci` runs. There is no
-HTTP listen, database schema, or browser UI yet.
+Serenade boots the product kernel; Actix serves every request through an
+[`AsyncHttpKernel`](https://github.com/Interchouette-ITC/Serenade/tree/dev/crates/serenade-http):
 
 ```text
 foodtech-api (bin)
-  └─ foodtech (kernel placeholder)
-       ├─ foodtech-domain
-       └─ foodtech-persist
+  ├─ foodtech::boot_kernel   (FrameworkBundle + FoodtechBundle)
+  └─ serenade_http_actix::listen → GET /healthz
+       └─ foodtech / foodtech-domain / foodtech-persist
 ```
 
-## Intended path (not shipped)
+Framework docs: [Serenade KERNEL](https://github.com/Interchouette-ITC/Serenade/blob/dev/docs-dev/KERNEL.md),
+[BUNDLES](https://github.com/Interchouette-ITC/Serenade/blob/dev/docs-dev/BUNDLES.md).
+
+## Intended path (Angular apps not scaffolded yet)
 
 ```text
-Browser (Leptos CSR + rangular)
-  │  Trunk proxy /api → API
-  ▼
+shops/angular (public)          admin/angular (back-office)
+  │  proxy /api → API             │  proxy /api → API
+  └───────────────┬───────────────┘
+                  ▼
 foodtech-api (Actix + Serenade AsyncHttpKernel)
   │  bearer auth (serenade-security + app user store)
   ▼
@@ -28,16 +32,15 @@ foodtech-persist (SQLx + Postgres)
 foodtech-domain (pure types)
 ```
 
-Public catalog, authenticated equipment CRUD, contact requests, and admin
-lookup/user APIs will sit on `/v1/…` with a committed OpenAPI dump under
-`openapi/`.
+Shop and admin are both Angular; they share one OpenAPI `/v1/…` surface.
 
 ## Boundaries
 
-| Crate | May depend on |
+| Crate / app | May depend on |
 | --- | --- |
 | `foodtech-domain` | serde only |
 | `foodtech-persist` | domain + SQLx |
-| `foodtech` | domain, persist, Serenade |
-| `foodtech-api` | foodtech + HTTP adapters |
-| `shops/leptos-rangular` | rangular / Leptos only (calls HTTP) |
+| `foodtech` | domain, persist, [Serenade](https://github.com/Interchouette-ITC/Serenade) |
+| `foodtech-api` | foodtech + Serenade HTTP adapters |
+| `shops/angular` | Angular only (calls HTTP) |
+| `admin/angular` | Angular only (calls HTTP) |

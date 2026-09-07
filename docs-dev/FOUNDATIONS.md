@@ -1,17 +1,20 @@
 # Foundations
 
-Intended wiring for FoodTech-rs (not all of this is compiled yet).
+Wiring for FoodTech-rs on [Serenade](https://github.com/Interchouette-ITC/Serenade).
 
 ## Serenade
 
-Workspace will depend on public Serenade crates from
+Workspace depends on public Serenade crates from
 `https://github.com/Interchouette-ITC/Serenade` branch `dev`:
 
 - `serenade-kernel`, `serenade-bundle`, `serenade-config`, `serenade-di`
 - `serenade-http`, `serenade-http-actix`
-- `serenade-security` (bearer firewall + app authenticator)
+- `serenade-security` (bearer firewall + app authenticator; next)
 
 Package config lives under `config/packages/` (`framework.toml`, `foodtech.toml`).
+
+See also: [KERNEL.md](https://github.com/Interchouette-ITC/Serenade/blob/dev/docs-dev/KERNEL.md),
+[RECIPES.md](https://github.com/Interchouette-ITC/Serenade/blob/dev/docs-dev/RECIPES.md).
 
 ## Persistence
 
@@ -21,10 +24,15 @@ Package config lives under `config/packages/` (`framework.toml`, `foodtech.toml`
 ## HTTP
 
 - `foodtech-api` binds `127.0.0.1:8080` by default (`FOODTECH_BIND`)
-- OpenAPI via utoipa; committed dump `openapi/openapi.json`; `make openapi-check`
+- Today: `GET /healthz` via Serenade listen
+- OpenAPI via utoipa later; committed dump `openapi/openapi.json`
 
-## UI
+## UI (Angular only)
 
-- `shops/leptos-rangular` (standalone package, Trunk)
-- Templates under `templates/`
-- rangular from `https://github.com/Interchouette-ITC/rangular` branch `dev`
+| App | Path | Role |
+| --- | --- | --- |
+| Shop | `shops/angular/` | Public catalog, auth, my equipment, contact |
+| Admin | `admin/angular/` | Lookups, users, contact-request management |
+
+Leptos / rangular are out of scope for now. Both Angular apps consume the same
+Serenade-backed API.

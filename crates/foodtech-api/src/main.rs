@@ -1,9 +1,50 @@
-//! HTTP entry for FoodTech-rs (bed binary; Serenade listen lands next).
+//! Serenade listen entry point for the FoodTech-rs HTTP API.
 
-use foodtech::kernel_status;
-use foodtech_domain::product_name;
+use foodtech_api::{BIND_ENV, bind_address, foodtech_http_kernel, product_root};
+use serenade_http_actix::listen;
+use tracing::{info, warn};
+use tracing_subscriber::{EnvFilter, fmt};
 
-fn main() {
-    println!("{} ready", product_name());
-    println!("{}", kernel_status());
+fn init_tracing() {
+    let filter = EnvFilter::try_from_default_env()
+        .unwrap_or_else(|_| EnvFilter::new("info,actix_server=warn"));
+    fmt()
+        .with_env_filter(filter)
+        .with_target(false)
+        .with_ansi(true)
+        .with_writer(std::io::stdout)
+        .init();
+}
+
+#[tokio::main]
+async fn main() -> std::io::Result<()> {
+    init_tracing();
+
+    let bind = bind_address();
+    let version = env!("CARGO_PKG_VERSION");
+    let root = product_root();
+
+    info!("FoodTech-rs API {version}");
+    info!("bind: http://{bind} (override with {BIND_ENV})");
+    info!("product root: {}", root.display());
+    info!("Serenade: https://github.com/Interchouette-ITC/Serenade (branch dev)");
+
+    let kernel = foodtech::boot_kernel(&root)
+        .map_err(|error| std::io::Error::other(format!("serenade kernel boot failed: {error}")))?;
+    info!(
+        "serenade: env={} bundles={:?} status={}",
+        kernel.environment(),
+        kernel.bundle_names(),
+        foodtech::kernel_status()
+    );
+    info!("health: http://{bind}/healthz");
+
+    let http_kernel = foodtech_http_kernel();
+    info!("listening on http://{bind} (Serenade listen)");
+    let result = listen(bind.as_str(), http_kernel).await;
+
+    if let Err(error) = kernel.shutdown() {
+        warn!("serenade kernel shutdown: {error}");
+    }
+    result
 }
