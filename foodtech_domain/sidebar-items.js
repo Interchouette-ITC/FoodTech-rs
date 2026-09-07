@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["product_name"]};
+window.SIDEBAR_ITEMS = {"fn":["product_name"],"struct":["ContactRequest","EndProduct","Equipment","EquipmentCategory","EquipmentImage","EquipmentSpec","Industry","Manufacturer","Role"]};

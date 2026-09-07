@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["banner"]};
+window.SIDEBAR_ITEMS = {"constant":["CATALOG_SEED_SQL","DEFAULT_ADMIN_EMAIL","DEFAULT_ADMIN_PASSWORD"],"enum":["PersistError"],"fn":["migrate","migrate_from_env","pool_from_env","seed_admin_user","seed_all","seed_catalog","seed_from_env"]};
