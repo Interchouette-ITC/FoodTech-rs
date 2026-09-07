@@ -20,8 +20,9 @@ Inspired by the equipment marketplace originally built as
 [Pavelito113/FoodTech](https://github.com/Pavelito113/FoodTech) (ASP.NET).
 
 **Status today:** Serenade kernel boot + Actix listen with `GET /healthz`,
-Postgres schema/migrations, and idempotent catalog seed (`make db-seed`).
-Catalog HTTP APIs and Angular apps are not scaffolded yet.
+Postgres schema/migrations, catalog seed (`make db-seed`), and bearer auth
+(`POST /v1/auth/register|login|logout`, `GET /v1/auth/me`). Catalog HTTP APIs
+and Angular apps are not scaffolded yet.
 
 ## What you get today
 
@@ -30,8 +31,8 @@ Catalog HTTP APIs and Angular apps are not scaffolded yet.
 | [Serenade](https://github.com/Interchouette-ITC/Serenade) | Kernel, bundles, DI, Actix listen (`serenade-http-actix`) |
 | `foodtech` | Product bundle + `boot_kernel` |
 | `foodtech-domain` | Pure domain placeholder |
-| `foodtech-persist` | Persist facade placeholder (`SQLx` next) |
-| `foodtech-api` | HTTP binary: Serenade listen, `/healthz` |
+| `foodtech-persist` | `SQLx` migrations, seeds, auth sessions |
+| `foodtech-api` | HTTP binary: Serenade listen, `/healthz`, `/v1/auth/*` |
 | Docs | Product hub, contributing, security |
 
 ## Quick start

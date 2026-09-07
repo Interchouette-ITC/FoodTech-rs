@@ -1,10 +1,11 @@
 //! Postgres persistence for FoodTech-rs (`SQLx` migrations and seeds).
 
-use argon2::Argon2;
-use password_hash::{PasswordHasher, SaltString};
-use rand_core::OsRng;
+pub mod auth;
+
 use sqlx::postgres::PgPool;
 use sqlx::postgres::PgPoolOptions;
+
+use crate::auth::hash_password;
 
 /// SQL used by [`seed_catalog`] and `make db-seed`.
 pub const CATALOG_SEED_SQL: &str = include_str!("../../../db/seeds/catalog.sql");
@@ -148,14 +149,6 @@ pub async fn pool_from_env() -> Result<PgPool, PersistError> {
         .connect(&url)
         .await?;
     Ok(pool)
-}
-
-fn hash_password(password: &str) -> Result<String, PersistError> {
-    let salt = SaltString::generate(&mut OsRng);
-    Argon2::default()
-        .hash_password(password.as_bytes(), &salt)
-        .map(|hash| hash.to_string())
-        .map_err(|error| PersistError::PasswordHash(error.to_string()))
 }
 
 #[cfg(test)]
