@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_PAGE_SIZE","MAX_PAGE_SIZE"],"enum":["EquipmentSort"],"fn":["get_equipment_by_key","insert_contact_request","list_equipment","load_lookups"],"struct":["EquipmentDetail","EquipmentListFilter","EquipmentListItem","EquipmentListPage","Lookups","ManufacturerLookup","NewContactRequest"]};

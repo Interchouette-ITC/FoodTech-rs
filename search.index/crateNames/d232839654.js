@@ -1,1 +1,0 @@
-rd_("hfoodtechlfoodtech_apiofoodtech_domainA`foodtech_migrateA`foodtech_persistmfoodtech_seed")

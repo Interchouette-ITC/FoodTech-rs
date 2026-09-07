@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["BIND_ENV","DEFAULT_BIND"],"fn":["bind_address","foodtech_http_kernel","health_json_body","product_root"],"struct":["HealthResponse"]};
+window.SIDEBAR_ITEMS = {"constant":["BIND_ENV","DEFAULT_BIND","QUERY_STRING_HEADER"],"fn":["app_with_query","bind_address","foodtech_http_kernel","health_json_body","listen_with_query","openapi_document","openapi_json_bytes","openapi_json_response","product_root"],"struct":["HealthResponse"]};
