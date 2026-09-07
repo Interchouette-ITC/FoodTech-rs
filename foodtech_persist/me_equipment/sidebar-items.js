@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_my_equipment","delete_image","delete_my_equipment","duplicate_my_equipment","get_my_equipment","insert_image","list_my_equipment","update_my_equipment"],"struct":["EquipmentWrite","ImageWrite","SpecWrite"]};
