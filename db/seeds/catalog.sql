@@ -6,7 +6,8 @@ VALUES
     ('Admin'),
     ('Manager'),
     ('User'),
-    ('Guest')
+    ('Guest'),
+    ('Moderator')
 ON CONFLICT (name) DO NOTHING;
 
 INSERT INTO industry (name, slug, sort_order)

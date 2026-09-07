@@ -79,6 +79,19 @@ POST        /v1/me/equipment/{id}/images
 DELETE      /v1/me/equipment/{id}/images/{image_id}
 ```
 
+Staff (`Admin` / `Moderator` / `Manager`):
+
+```text
+CRUD  /v1/admin/industries
+CRUD  /v1/admin/equipment-categories
+CRUD  /v1/admin/manufacturers
+GET   /v1/admin/users, /v1/admin/users/{id}
+PUT   /v1/admin/users/{id}/roles
+PUT   /v1/admin/users/{id}/manufacturer
+GET   /v1/admin/contact-requests
+GET/PATCH /v1/admin/contact-requests/{id}
+```
+
 ## UI apps (when wired)
 
 ```bash

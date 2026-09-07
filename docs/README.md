@@ -19,10 +19,9 @@ Canonical repo: [Interchouette-ITC/FoodTech-rs](https://github.com/Interchouette
 Inspired by the equipment marketplace originally built as
 [Pavelito113/FoodTech](https://github.com/Pavelito113/FoodTech) (ASP.NET).
 
-**Status today:** Serenade kernel boot + Actix listen with `GET /healthz`,
-Postgres schema/migrations, catalog seed, bearer auth, public catalog HTTP,
-and authenticated `/v1/me/equipment` CRUD (images as URL rows, specs, duplicate).
-Angular apps are not scaffolded yet.
+**Status today:** Serenade API with health, auth, public catalog, owner
+`/v1/me/equipment` CRUD, and staff `/v1/admin/*` (lookups, users, contact
+requests). Angular apps are not scaffolded yet.
 
 ## What you get today
 

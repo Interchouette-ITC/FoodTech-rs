@@ -1,5 +1,7 @@
 //! HTTP API library for FoodTech-rs (Serenade front + Actix listen).
 
+mod admin;
+mod admin_routes;
 mod auth;
 mod contact;
 mod equipment;
