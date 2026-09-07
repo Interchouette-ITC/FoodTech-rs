@@ -12,7 +12,12 @@ rust-version.workspace = true
 name = "foodtech-api"
 path = "src/main.rs"
 
+[[bin]]
+name = "foodtech-openapi"
+path = "src/bin/openapi.rs"
+
 [dependencies]
+actix-web = "4"
 chrono = { workspace = true }
 foodtech = { workspace = true }
 foodtech-domain = { workspace = true }
@@ -27,6 +32,3 @@ tokio = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 uuid = { workspace = true }
-
-[dev-dependencies]
-actix-web = "4"

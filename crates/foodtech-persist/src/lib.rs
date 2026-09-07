@@ -1,6 +1,7 @@
 //! Postgres persistence for FoodTech-rs (`SQLx` migrations and seeds).
 
 pub mod auth;
+pub mod catalog;
 
 use sqlx::postgres::PgPool;
 use sqlx::postgres::PgPoolOptions;
@@ -31,6 +32,9 @@ pub enum PersistError {
     /// Password hashing failure.
     #[error("password hash failed: {0}")]
     PasswordHash(String),
+    /// Requested row was not found.
+    #[error("{0}")]
+    NotFound(String),
 }
 
 /// Applies embedded `SQLx` migrations against the given pool.

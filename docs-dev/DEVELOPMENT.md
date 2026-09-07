@@ -56,6 +56,18 @@ GET  /v1/auth/me       # Authorization: Bearer <token>
 
 Seeded admin: `admin@foodtech.com` / `Admin123!` (dev only).
 
+Public catalog:
+
+```text
+GET  /v1/equipment
+GET  /v1/equipment/{id|slug}
+GET  /v1/lookups
+POST /v1/contact-requests
+GET  /openapi.json
+```
+
+Regenerate the committed OpenAPI dump with `make openapi`.
+
 ## UI apps (when wired)
 
 ```bash
