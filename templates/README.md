@@ -1,5 +1,5 @@
 # Templates
 
-Rangular panel sources (HTML / SCSS) for the Leptos shop and admin screens.
+Optional shared assets for Angular apps when needed.
 
-Not populated yet.
+UI apps: **`shops/angular`** (public) and **`admin/angular`** (back-office).
