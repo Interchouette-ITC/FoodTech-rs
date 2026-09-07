@@ -1,8 +1,16 @@
 //! HTTP API library for FoodTech-rs (Serenade front + Actix listen).
 
 mod auth;
+mod contact;
+mod equipment;
 mod health;
 mod http_front;
+mod listen;
+mod lookups;
+mod openapi;
+mod response;
 
 pub use health::{HealthResponse, health_json_body};
 pub use http_front::{BIND_ENV, DEFAULT_BIND, bind_address, foodtech_http_kernel, product_root};
+pub use listen::{QUERY_STRING_HEADER, app_with_query, listen_with_query};
+pub use openapi::{openapi_document, openapi_json_bytes, openapi_json_response};
