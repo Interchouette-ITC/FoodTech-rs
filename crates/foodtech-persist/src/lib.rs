@@ -1,5 +1,6 @@
 //! Postgres persistence for FoodTech-rs (`SQLx` migrations and seeds).
 
+pub mod admin;
 pub mod auth;
 pub mod catalog;
 pub mod me_equipment;
