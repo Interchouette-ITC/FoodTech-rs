@@ -1,6 +1,6 @@
 [package]
 name = "foodtech"
-description = "FoodTech-rs application kernel (Serenade boot lands here)"
+description = "FoodTech-rs application kernel on Serenade"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,3 +11,7 @@ rust-version.workspace = true
 [dependencies]
 foodtech-domain = { workspace = true }
 foodtech-persist = { workspace = true }
+serenade-bundle = { workspace = true }
+serenade-config = { workspace = true }
+serenade-di = { workspace = true }
+serenade-kernel = { workspace = true }

@@ -1,5 +1,6 @@
 # Templates
 
-Rangular panel sources (HTML / SCSS) for the Leptos shop and admin screens.
+Shared markup / assets for shop fronts when needed.
 
-Not populated yet.
+FoodTech-rs UI tracks are **Angular** (`shops/angular`) and **Leptos**
+(`shops/leptos`). This product does not use rangular.

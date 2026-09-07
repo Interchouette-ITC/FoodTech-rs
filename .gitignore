@@ -11,9 +11,11 @@ coverage/
 # Reference C# clone (local only)
 /FoodTech_ref/
 
-# Leptos / Trunk
-shops/leptos-rangular/dist/
-shops/leptos-rangular/generated/
+# UI shops
+shops/angular/node_modules/
+shops/angular/dist/
+shops/leptos/dist/
+shops/leptos/target/
 
 # Uploaded equipment images (local)
 /uploads/
