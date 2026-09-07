@@ -1,0 +1,23 @@
+# Local / build
+target/
+coverage/
+.env
+*.swp
+
+# Cursor nest and worker auth (never commit)
+.cursor/
+.github_credentials
+
+# Reference C# clone (local only)
+/FoodTech_ref/
+
+# Leptos / Trunk
+shops/leptos-rangular/dist/
+shops/leptos-rangular/generated/
+
+# Uploaded equipment images (local)
+/uploads/
+
+# rustdoc tree except README
+/docs/api-rust/**
+!/docs/api-rust/README.md

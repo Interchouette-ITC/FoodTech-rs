@@ -1,0 +1,9 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FoodTech-rs",
+    "version": "0.0.0",
+    "description": "Placeholder OpenAPI dump. Regenerated when foodtech-api OpenAPI lands."
+  },
+  "paths": {}
+}
