@@ -49,7 +49,8 @@ coverage:
 		--output-path coverage/lcov.info
 
 audit:
-	$(CARGO) audit
+	# RUSTSEC-2026-0258: actix-http 3.x pins h2 0.3; fix is only on h2 >= 0.4.16.
+	$(CARGO) audit --ignore RUSTSEC-2026-0258
 
 deny:
 	$(CARGO) deny check
