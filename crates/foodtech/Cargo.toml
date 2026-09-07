@@ -9,8 +9,6 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-foodtech-domain = { workspace = true }
-foodtech-persist = { workspace = true }
 serenade-bundle = { workspace = true }
 serenade-config = { workspace = true }
 serenade-di = { workspace = true }

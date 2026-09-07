@@ -18,8 +18,9 @@ See also: [KERNEL.md](https://github.com/Interchouette-ITC/Serenade/blob/dev/doc
 
 ## Persistence
 
-- Postgres + SQLx embedded migrations in `foodtech-persist`
-- Idempotent seeds in `db/seeds/`
+- Postgres + SQLx embedded migrations in `foodtech-persist` (`migrations/001_init.sql`)
+- Idempotent seeds in `db/seeds/catalog.sql` plus admin user via `foodtech-seed`
+- Local compose: host port **5433** (`make db-up`)
 
 ## HTTP
 

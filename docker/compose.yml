@@ -1,13 +1,14 @@
-# Local Postgres for FoodTech-rs development.
+# Local Postgres for FoodTech-rs development (host port 5433; avoids clashing with other local DBs on 5432).
 services:
   postgres:
     image: postgres:16-alpine
+    container_name: foodtech-postgres
     environment:
       POSTGRES_USER: foodtech
       POSTGRES_PASSWORD: foodtech
       POSTGRES_DB: foodtech
     ports:
-      - "5432:5432"
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U foodtech -d foodtech"]
       interval: 5s
