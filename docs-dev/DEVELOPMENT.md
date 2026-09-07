@@ -45,6 +45,17 @@ make db-migrate
 make db-seed
 ```
 
+API needs `DATABASE_URL` (see `.env.example`). Auth routes:
+
+```text
+POST /v1/auth/register
+POST /v1/auth/login
+POST /v1/auth/logout   # Authorization: Bearer <token>
+GET  /v1/auth/me       # Authorization: Bearer <token>
+```
+
+Seeded admin: `admin@foodtech.com` / `Admin123!` (dev only).
+
 ## UI apps (when wired)
 
 ```bash

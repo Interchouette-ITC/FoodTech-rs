@@ -512,6 +512,7 @@ checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
 dependencies = [
  "iana-time-zone",
  "num-traits",
+ "serde",
  "windows-link",
 ]
 
@@ -1047,15 +1048,20 @@ name = "foodtech-api"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "chrono",
  "foodtech",
  "foodtech-domain",
+ "foodtech-persist",
  "serde",
  "serde_json",
  "serenade-http",
  "serenade-http-actix",
+ "serenade-security",
+ "sqlx",
  "tokio",
  "tracing",
  "tracing-subscriber",
+ "uuid",
 ]
 
 [[package]]
@@ -1071,9 +1077,10 @@ name = "foodtech-persist"
 version = "0.1.0"
 dependencies = [
  "argon2",
- "foodtech-domain",
+ "chrono",
  "password-hash",
  "rand_core 0.6.4",
+ "sha2 0.10.9",
  "sqlx",
  "thiserror 2.0.20",
  "tokio",
@@ -1273,7 +1280,16 @@ version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018"
 dependencies = [
- "hmac",
+ "hmac 0.13.0",
+]
+
+[[package]]
+name = "hmac"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
+dependencies = [
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -2528,7 +2544,7 @@ dependencies = [
 [[package]]
 name = "serenade-bundle"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#e65150d30d2af0b669ccdb2a03289732969f5b58"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
 dependencies = [
  "serenade-config",
  "serenade-console",
@@ -2542,7 +2558,7 @@ dependencies = [
 [[package]]
 name = "serenade-config"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#e65150d30d2af0b669ccdb2a03289732969f5b58"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
 dependencies = [
  "dotenvy",
  "serde_json",
@@ -2555,7 +2571,7 @@ dependencies = [
 [[package]]
 name = "serenade-console"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#e65150d30d2af0b669ccdb2a03289732969f5b58"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
 dependencies = [
  "clap",
  "crossterm 0.28.1",
@@ -2569,7 +2585,7 @@ dependencies = [
 [[package]]
 name = "serenade-di"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#e65150d30d2af0b669ccdb2a03289732969f5b58"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
 dependencies = [
  "serde",
  "thiserror 2.0.20",
@@ -2578,7 +2594,7 @@ dependencies = [
 [[package]]
 name = "serenade-event"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#e65150d30d2af0b669ccdb2a03289732969f5b58"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
 dependencies = [
  "serde",
  "serenade-di",
@@ -2588,7 +2604,7 @@ dependencies = [
 [[package]]
 name = "serenade-http"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#e65150d30d2af0b669ccdb2a03289732969f5b58"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
 dependencies = [
  "thiserror 2.0.20",
 ]
@@ -2596,7 +2612,7 @@ dependencies = [
 [[package]]
 name = "serenade-http-actix"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#e65150d30d2af0b669ccdb2a03289732969f5b58"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
 dependencies = [
  "actix-web",
  "serenade-http",
@@ -2605,9 +2621,22 @@ dependencies = [
 [[package]]
 name = "serenade-kernel"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#e65150d30d2af0b669ccdb2a03289732969f5b58"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
 dependencies = [
  "serde",
+ "thiserror 2.0.20",
+]
+
+[[package]]
+name = "serenade-security"
+version = "0.1.0"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#b44c4e50b9a41a7a6bede875a6f3220290a36e27"
+dependencies = [
+ "getrandom 0.3.4",
+ "hmac 0.12.1",
+ "serenade-http",
+ "sha2 0.10.9",
+ "subtle",
  "thiserror 2.0.20",
 ]
 
@@ -2894,7 +2923,7 @@ dependencies = [
  "futures-util",
  "hex",
  "hkdf",
- "hmac",
+ "hmac 0.13.0",
  "itoa",
  "log",
  "md-5",
