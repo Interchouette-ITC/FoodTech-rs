@@ -21,6 +21,21 @@ export interface EquipmentListResponse {
   total_pages: number;
 }
 
+export interface EquipmentSpec {
+  id: number;
+  spec_key: string;
+  spec_value: string;
+  unit: string | null;
+  sort_order?: number;
+}
+
+export interface EquipmentImage {
+  id: number;
+  url: string;
+  alt_text: string | null;
+  is_primary: boolean;
+}
+
 export interface EquipmentDetail {
   id: number;
   slug: string;
@@ -28,18 +43,37 @@ export interface EquipmentDetail {
   model: string | null;
   short_description: string | null;
   description: string | null;
+  industry_id: number;
+  equipment_category_id: number;
+  manufacturer_id: number | null;
+  is_published: boolean;
   industry_name: string;
   category_name: string;
   manufacturer_name: string | null;
   manufacturer_website: string | null;
+  images: EquipmentImage[];
+  specs: EquipmentSpec[];
+  end_products?: { id: number; name: string }[];
+}
+
+export interface EquipmentWriteBody {
+  name: string;
+  model?: string;
+  short_description?: string;
+  description?: string;
+  industry_id: number;
+  equipment_category_id: number;
+  manufacturer_id?: number | null;
   is_published: boolean;
-  images: { id: number; url: string; alt_text: string | null; is_primary: boolean }[];
-  specs: {
-    id: number;
+  end_product_ids?: number[];
+  specs?: {
+    id?: number;
     spec_key: string;
     spec_value: string;
-    unit: string | null;
+    unit?: string;
+    sort_order?: number;
   }[];
+  primary_image_id?: number | null;
 }
 
 export interface Lookups {
@@ -61,4 +95,8 @@ export interface MeResponse {
   last_name: string;
   company: string;
   roles: string[];
+}
+
+export interface IdResponse {
+  id: number;
 }
