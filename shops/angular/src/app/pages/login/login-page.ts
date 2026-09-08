@@ -4,42 +4,57 @@ import { Router, RouterLink } from '@angular/router';
 
 import { FoodtechApi } from '../../api/foodtech.api';
 import { AuthStore } from '../../core/auth.store';
+import { LocaleStore } from '../../i18n/locale.store';
 
 @Component({
   selector: 'ft-login-page',
   imports: [FormsModule, RouterLink],
   template: `
-    <h1>Log in</h1>
-    <form (ngSubmit)="submit()">
-      <label class="ft-field">
-        <span>Email</span>
-        <input type="email" [(ngModel)]="email" name="email" required />
-      </label>
-      <label class="ft-field">
-        <span>Password</span>
-        <input type="password" [(ngModel)]="password" name="password" required />
-      </label>
-      @if (error()) {
-        <p class="ft-error">{{ error() }}</p>
-      }
-      <button class="ft-btn" type="submit" [disabled]="busy()">Sign in</button>
-    </form>
-    <p><a routerLink="/register">Create an account</a></p>
-  `,
-  styles: `
-    h1 {
-      font-family: var(--ft-display);
-      font-weight: 400;
-    }
-    form {
-      max-width: 24rem;
-    }
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <h1 class="h3">{{ i18n.t('loginTitle') }}</h1>
+        <form (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label" for="login-email">{{ i18n.t('contactEmail') }}</label>
+            <input
+              id="login-email"
+              class="form-control"
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="login-password">{{ i18n.t('password') }}</label>
+            <input
+              id="login-password"
+              class="form-control"
+              type="password"
+              [(ngModel)]="password"
+              name="password"
+              required
+            />
+          </div>
+          @if (error()) {
+            <p class="text-danger">{{ error() }}</p>
+          }
+          <button class="btn btn-primary" type="submit" [disabled]="busy()">
+            {{ i18n.t('loginSubmit') }}
+          </button>
+        </form>
+        <p class="mt-3">
+          <a routerLink="/register">{{ i18n.t('createAccount') }}</a>
+        </p>
+      </div>
+    </div>
   `,
 })
 export class LoginPage {
   private readonly api = inject(FoodtechApi);
   private readonly auth = inject(AuthStore);
   private readonly router = inject(Router);
+  readonly i18n = inject(LocaleStore);
 
   email = '';
   password = '';
@@ -65,7 +80,7 @@ export class LoginPage {
       },
       error: () => {
         this.busy.set(false);
-        this.error.set('Invalid credentials.');
+        this.error.set(this.i18n.t('loginError'));
       },
     });
   }

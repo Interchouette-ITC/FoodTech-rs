@@ -4,27 +4,34 @@ import { Router } from '@angular/router';
 
 import { FoodtechAdminApi } from '../../api/foodtech-admin.api';
 import { AuthStore } from '../../core/auth.store';
+import { LangSwitch } from '../../i18n/lang-switch';
+import { LocaleStore } from '../../i18n/locale.store';
 
 @Component({
   selector: 'ft-login-page',
-  imports: [FormsModule],
+  imports: [FormsModule, LangSwitch],
   template: `
     <section class="wrap">
-      <h1>FoodTech Admin</h1>
-      <p>Staff login (Admin, Moderator, or Manager).</p>
+      <div class="lang">
+        <ft-lang-switch />
+      </div>
+      <h1>{{ i18n.t('loginTitle') }}</h1>
+      <p>{{ i18n.t('loginLead') }}</p>
       <form (ngSubmit)="submit()">
         <label class="ft-field">
-          <span>Email</span>
+          <span>{{ i18n.t('email') }}</span>
           <input type="email" [(ngModel)]="email" name="email" required />
         </label>
         <label class="ft-field">
-          <span>Password</span>
+          <span>{{ i18n.t('password') }}</span>
           <input type="password" [(ngModel)]="password" name="password" required />
         </label>
         @if (error()) {
           <p class="ft-error">{{ error() }}</p>
         }
-        <button class="ft-btn" type="submit" [disabled]="busy()">Sign in</button>
+        <button class="ft-btn" type="submit" [disabled]="busy()">
+          {{ i18n.t('loginSubmit') }}
+        </button>
       </form>
     </section>
   `,
@@ -33,6 +40,11 @@ import { AuthStore } from '../../core/auth.store';
       max-width: 24rem;
       margin: 4rem auto;
       padding: 0 1rem;
+    }
+    .lang {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 0.75rem;
     }
     h1 {
       font-family: var(--ft-display);
@@ -44,6 +56,7 @@ export class LoginPage {
   private readonly api = inject(FoodtechAdminApi);
   private readonly auth = inject(AuthStore);
   private readonly router = inject(Router);
+  readonly i18n = inject(LocaleStore);
 
   email = 'admin@foodtech.com';
   password = '';
@@ -61,7 +74,7 @@ export class LoginPage {
             this.busy.set(false);
             if (!ok) {
               this.auth.clearSession();
-              this.error.set('Staff role required.');
+              this.error.set(this.i18n.t('staffRequired'));
               return;
             }
             void this.router.navigateByUrl('/industries');
@@ -70,7 +83,7 @@ export class LoginPage {
       },
       error: () => {
         this.busy.set(false);
-        this.error.set('Invalid credentials.');
+        this.error.set(this.i18n.t('loginError'));
       },
     });
   }

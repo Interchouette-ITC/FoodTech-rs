@@ -31,6 +31,14 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/contact/contact-page').then((m) => m.ContactPage),
       },
       {
+        path: 'about',
+        loadComponent: () => import('./pages/about/about-page').then((m) => m.AboutPage),
+      },
+      {
+        path: 'privacy',
+        loadComponent: () => import('./pages/privacy/privacy-page').then((m) => m.PrivacyPage),
+      },
+      {
         path: 'my-equipment',
         canActivate: [authGuard],
         loadComponent: () =>

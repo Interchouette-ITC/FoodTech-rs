@@ -2,28 +2,39 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { AuthStore } from '../core/auth.store';
+import { LangSwitch } from '../i18n/lang-switch';
+import { LocaleStore } from '../i18n/locale.store';
 
 @Component({
   selector: 'ft-admin-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LangSwitch],
   template: `
     <div class="shell">
       <header class="top">
         <div class="ft-container bar">
-          <a routerLink="/" class="brand">FoodTech Admin</a>
+          <a routerLink="/" class="brand">{{ i18n.t('brand') }}</a>
           <nav>
-            <a routerLink="/industries" routerLinkActive="active">Industries</a>
-            <a routerLink="/categories" routerLinkActive="active">Categories</a>
-            <a routerLink="/manufacturers" routerLinkActive="active">Manufacturers</a>
-            <a routerLink="/users" routerLinkActive="active">Users</a>
-            <a routerLink="/contact-requests" routerLinkActive="active">Requests</a>
-            <button type="button" class="ft-btn secondary" (click)="logout()">Log out</button>
+            <a routerLink="/industries" routerLinkActive="active">{{ i18n.t('navIndustries') }}</a>
+            <a routerLink="/categories" routerLinkActive="active">{{ i18n.t('navCategories') }}</a>
+            <a routerLink="/manufacturers" routerLinkActive="active">{{
+              i18n.t('navManufacturers')
+            }}</a>
+            <a routerLink="/users" routerLinkActive="active">{{ i18n.t('navUsers') }}</a>
+            <a routerLink="/contact-requests" routerLinkActive="active">{{
+              i18n.t('navRequests')
+            }}</a>
+            <ft-lang-switch />
+            <button type="button" class="ft-btn secondary" (click)="logout()">
+              {{ i18n.t('navLogout') }}
+            </button>
           </nav>
         </div>
       </header>
       <main class="ft-container main">
         @if (auth.me(); as me) {
-          <p class="who">Signed in as {{ me.email }} ({{ me.roles.join(', ') }})</p>
+          <p class="who">
+            {{ i18n.t('signedInAs', { email: me.email, roles: me.roles.join(', ') }) }}
+          </p>
         }
         <router-outlet />
       </main>
@@ -72,6 +83,7 @@ import { AuthStore } from '../core/auth.store';
 })
 export class AdminShell {
   readonly auth = inject(AuthStore);
+  readonly i18n = inject(LocaleStore);
   private readonly router = inject(Router);
 
   logout(): void {

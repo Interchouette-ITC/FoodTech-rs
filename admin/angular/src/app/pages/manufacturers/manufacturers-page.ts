@@ -3,46 +3,57 @@ import { FormsModule } from '@angular/forms';
 
 import { FoodtechAdminApi } from '../../api/foodtech-admin.api';
 import { Manufacturer } from '../../api/models';
+import { LocaleStore } from '../../i18n/locale.store';
 
 @Component({
   selector: 'ft-manufacturers-page',
   imports: [FormsModule],
   template: `
-    <h1>Manufacturers</h1>
+    <h1>{{ i18n.t('manufacturersTitle') }}</h1>
     <div class="ft-panel">
-      <h2>{{ editingId() === null ? 'Create' : 'Edit' }}</h2>
+      <h2>{{ editingId() === null ? i18n.t('create') : i18n.t('edit') }}</h2>
       <form (ngSubmit)="save()">
         <label class="ft-field"
-          ><span>Name</span><input [(ngModel)]="name" name="name" required
+          ><span>{{ i18n.t('name') }}</span
+          ><input [(ngModel)]="name" name="name" required
         /></label>
         <label class="ft-field"
-          ><span>Country</span><input [(ngModel)]="country" name="country"
+          ><span>{{ i18n.t('country') }}</span
+          ><input [(ngModel)]="country" name="country"
         /></label>
         <label class="ft-field"
-          ><span>Website</span><input [(ngModel)]="website" name="website"
+          ><span>{{ i18n.t('website') }}</span
+          ><input [(ngModel)]="website" name="website"
         /></label>
         <label class="ft-field"
-          ><span>Contact email</span><input [(ngModel)]="contactEmail" name="email"
+          ><span>{{ i18n.t('contactEmail') }}</span
+          ><input [(ngModel)]="contactEmail" name="email"
         /></label>
         <label class="ft-field"
-          ><span>Contact phone</span><input [(ngModel)]="contactPhone" name="phone"
+          ><span>{{ i18n.t('contactPhone') }}</span
+          ><input [(ngModel)]="contactPhone" name="phone"
         /></label>
         <label class="ft-field"
-          ><span>Contact person</span><input [(ngModel)]="contactPerson" name="person"
+          ><span>{{ i18n.t('contactPerson') }}</span
+          ><input [(ngModel)]="contactPerson" name="person"
         /></label>
         <label class="ft-field"
-          ><span>Address</span><textarea rows="2" [(ngModel)]="address" name="address"></textarea>
+          ><span>{{ i18n.t('address') }}</span
+          ><textarea rows="2" [(ngModel)]="address" name="address"></textarea>
         </label>
         <label class="ft-field"
-          ><span>Notes</span><textarea rows="2" [(ngModel)]="notes" name="notes"></textarea>
+          ><span>{{ i18n.t('notes') }}</span
+          ><textarea rows="2" [(ngModel)]="notes" name="notes"></textarea>
         </label>
         @if (error()) {
           <p class="ft-error">{{ error() }}</p>
         }
         <div class="ft-actions">
-          <button class="ft-btn" type="submit">Save</button>
+          <button class="ft-btn" type="submit">{{ i18n.t('save') }}</button>
           @if (editingId() !== null) {
-            <button class="ft-btn secondary" type="button" (click)="resetForm()">Cancel</button>
+            <button class="ft-btn secondary" type="button" (click)="resetForm()">
+              {{ i18n.t('cancel') }}
+            </button>
           }
         </div>
       </form>
@@ -50,9 +61,9 @@ import { Manufacturer } from '../../api/models';
     <table class="ft-table">
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Country</th>
-          <th>Website</th>
+          <th>{{ i18n.t('name') }}</th>
+          <th>{{ i18n.t('colCountry') }}</th>
+          <th>{{ i18n.t('colWebsite') }}</th>
           <th></th>
         </tr>
       </thead>
@@ -63,8 +74,12 @@ import { Manufacturer } from '../../api/models';
             <td>{{ item.country || '-' }}</td>
             <td>{{ item.website || '-' }}</td>
             <td class="ft-actions">
-              <button class="ft-btn secondary" type="button" (click)="edit(item)">Edit</button>
-              <button class="ft-btn danger" type="button" (click)="remove(item.id)">Delete</button>
+              <button class="ft-btn secondary" type="button" (click)="edit(item)">
+                {{ i18n.t('edit') }}
+              </button>
+              <button class="ft-btn danger" type="button" (click)="remove(item.id)">
+                {{ i18n.t('delete') }}
+              </button>
             </td>
           </tr>
         }
@@ -80,6 +95,7 @@ import { Manufacturer } from '../../api/models';
 })
 export class ManufacturersPage implements OnInit {
   private readonly api = inject(FoodtechAdminApi);
+  readonly i18n = inject(LocaleStore);
 
   readonly items = signal<Manufacturer[]>([]);
   readonly editingId = signal<number | null>(null);
@@ -101,7 +117,7 @@ export class ManufacturersPage implements OnInit {
   reload(): void {
     this.api.listManufacturers().subscribe({
       next: (rows) => this.items.set(rows),
-      error: () => this.error.set('Could not load manufacturers.'),
+      error: () => this.error.set(this.i18n.t('loadManufacturersFailed')),
     });
   }
 
@@ -148,7 +164,7 @@ export class ManufacturersPage implements OnInit {
         this.resetForm();
         this.reload();
       },
-      error: () => this.error.set('Save failed.'),
+      error: () => this.error.set(this.i18n.t('saveFailed')),
     };
     if (id === null) {
       this.api.createManufacturer(body).subscribe(onDone);
@@ -160,7 +176,7 @@ export class ManufacturersPage implements OnInit {
   remove(id: number): void {
     this.api.deleteManufacturer(id).subscribe({
       next: () => this.reload(),
-      error: () => this.error.set('Delete failed (in use?).'),
+      error: () => this.error.set(this.i18n.t('deleteFailed')),
     });
   }
 }
