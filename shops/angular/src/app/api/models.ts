@@ -94,7 +94,54 @@ export interface MeResponse {
   first_name: string;
   last_name: string;
   company: string;
+  manufacturer_id: number | null;
   roles: string[];
+}
+
+export interface Manufacturer {
+  id: number;
+  name: string;
+  country: string | null;
+  website: string | null;
+  notes: string | null;
+  address: string | null;
+  contact_person: string | null;
+  contact_phone: string | null;
+  contact_email: string | null;
+}
+
+export interface ManufacturerWriteBody {
+  name: string;
+  country?: string;
+  website?: string;
+  notes?: string;
+  address?: string;
+  contact_person?: string;
+  contact_phone?: string;
+  contact_email?: string;
+}
+
+export interface MyContactRequest {
+  id: number;
+  equipment_id: number | null;
+  equipment_name: string | null;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  company: string | null;
+  message: string | null;
+  status: string;
+  created_at: string;
+  is_my_equipment: boolean;
+  is_my_manufacturer: boolean;
+}
+
+export interface MyContactPage {
+  items: MyContactRequest[];
+  page: number;
+  page_size: number;
+  total_items: number;
+  total_pages: number;
 }
 
 export interface IdResponse {

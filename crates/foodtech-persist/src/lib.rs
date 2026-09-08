@@ -3,7 +3,9 @@
 pub mod admin;
 pub mod auth;
 pub mod catalog;
+pub mod me_contacts;
 pub mod me_equipment;
+pub mod me_manufacturer;
 
 use sqlx::postgres::PgPool;
 use sqlx::postgres::PgPoolOptions;

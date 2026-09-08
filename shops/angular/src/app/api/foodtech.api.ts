@@ -8,7 +8,10 @@ import {
   EquipmentWriteBody,
   IdResponse,
   Lookups,
+  Manufacturer,
+  ManufacturerWriteBody,
   MeResponse,
+  MyContactPage,
   TokenResponse,
 } from './models';
 
@@ -105,5 +108,34 @@ export class FoodtechApi {
 
   deleteMyEquipmentImage(id: number, imageId: number): Observable<void> {
     return this.api.http.delete<void>(this.api.url(`/v1/me/equipment/${id}/images/${imageId}`));
+  }
+
+  getMyManufacturer(): Observable<Manufacturer> {
+    return this.api.http.get<Manufacturer>(this.api.url('/v1/me/manufacturer'));
+  }
+
+  createMyManufacturer(body: ManufacturerWriteBody): Observable<IdResponse> {
+    return this.api.http.post<IdResponse>(this.api.url('/v1/me/manufacturer'), body);
+  }
+
+  updateMyManufacturer(body: ManufacturerWriteBody): Observable<void> {
+    return this.api.http.put<void>(this.api.url('/v1/me/manufacturer'), body);
+  }
+
+  listMyContacts(
+    params: Record<string, string | number | undefined> = {},
+  ): Observable<MyContactPage> {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== undefined && value !== '') {
+        query.set(key, String(value));
+      }
+    }
+    const suffix = query.toString() ? `?${query}` : '';
+    return this.api.http.get<MyContactPage>(this.api.url(`/v1/me/contact-requests${suffix}`));
+  }
+
+  patchMyContactStatus(id: number, status: string): Observable<void> {
+    return this.api.http.patch<void>(this.api.url(`/v1/me/contact-requests/${id}`), { status });
   }
 }

@@ -15,6 +15,10 @@ use crate::contact::handle_contact_create;
 use crate::equipment::{handle_equipment_detail, handle_equipment_list};
 use crate::health::health_json_body;
 use crate::lookups::handle_lookups;
+use crate::me::{
+    handle_me_contact_patch, handle_me_contacts_list, handle_me_manufacturer_create,
+    handle_me_manufacturer_get, handle_me_manufacturer_update,
+};
 use crate::me_equipment::{
     handle_me_equipment_create, handle_me_equipment_delete, handle_me_equipment_duplicate,
     handle_me_equipment_get, handle_me_equipment_image_add, handle_me_equipment_image_delete,
@@ -46,6 +50,11 @@ const ME_EQUIPMENT_DELETE_ROUTE: &str = "me_equipment_delete";
 const ME_EQUIPMENT_DUPLICATE_ROUTE: &str = "me_equipment_duplicate";
 const ME_EQUIPMENT_IMAGE_ADD_ROUTE: &str = "me_equipment_image_add";
 const ME_EQUIPMENT_IMAGE_DELETE_ROUTE: &str = "me_equipment_image_delete";
+const ME_MANUFACTURER_GET_ROUTE: &str = "me_manufacturer_get";
+const ME_MANUFACTURER_CREATE_ROUTE: &str = "me_manufacturer_create";
+const ME_MANUFACTURER_UPDATE_ROUTE: &str = "me_manufacturer_update";
+const ME_CONTACTS_LIST_ROUTE: &str = "me_contacts_list";
+const ME_CONTACT_PATCH_ROUTE: &str = "me_contact_patch";
 
 /// Resolves the listen address from [`BIND_ENV`] or [`DEFAULT_BIND`].
 #[must_use]
@@ -182,6 +191,7 @@ fn build_matcher() -> UrlMatcher {
         "/v1/me/equipment/{id}",
         Method::Delete,
     );
+    crate::me_routes::register_routes(&mut collection);
     admin_routes::register_routes(&mut collection);
     UrlMatcher::new(collection)
 }
@@ -240,6 +250,14 @@ async fn dispatch(
             let image_id = parse_i32_param(hit.parameters().get("image_id").map(String::as_str))?;
             Ok(handle_me_equipment_image_delete(pool, request, id, image_id).await)
         }
+        ME_MANUFACTURER_GET_ROUTE => Ok(handle_me_manufacturer_get(pool, request).await),
+        ME_MANUFACTURER_CREATE_ROUTE => Ok(handle_me_manufacturer_create(pool, request).await),
+        ME_MANUFACTURER_UPDATE_ROUTE => Ok(handle_me_manufacturer_update(pool, request).await),
+        ME_CONTACTS_LIST_ROUTE => Ok(handle_me_contacts_list(pool, request).await),
+        ME_CONTACT_PATCH_ROUTE => {
+            let id = parse_i64_param(hit.parameters().get("id").map(String::as_str))?;
+            Ok(handle_me_contact_patch(pool, request, id).await)
+        }
         name if name.starts_with("admin_") => {
             Ok(dispatch_admin(name, pool, request, hit.parameters()).await)
         }
@@ -248,6 +266,11 @@ async fn dispatch(
 }
 
 fn parse_i32_param(raw: Option<&str>) -> Result<i32, serenade_http::HttpError> {
+    raw.and_then(|value| value.parse().ok())
+        .ok_or_else(|| serenade_http::HttpError::bad_request("invalid id"))
+}
+
+fn parse_i64_param(raw: Option<&str>) -> Result<i64, serenade_http::HttpError> {
     raw.and_then(|value| value.parse().ok())
         .ok_or_else(|| serenade_http::HttpError::bad_request("invalid id"))
 }
