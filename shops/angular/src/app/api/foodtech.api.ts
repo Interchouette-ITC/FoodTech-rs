@@ -110,6 +110,20 @@ export class FoodtechApi {
     return this.api.http.delete<void>(this.api.url(`/v1/me/equipment/${id}/images/${imageId}`));
   }
 
+  uploadMyEquipmentImage(
+    id: number,
+    file: File,
+    isPrimary = false,
+  ): Observable<IdResponse & { url?: string }> {
+    const body = new FormData();
+    body.append('file', file);
+    body.append('is_primary', isPrimary ? 'true' : 'false');
+    return this.api.http.post<IdResponse & { url?: string }>(
+      this.api.url(`/v1/me/equipment/${id}/images/upload`),
+      body,
+    );
+  }
+
   getMyManufacturer(): Observable<Manufacturer> {
     return this.api.http.get<Manufacturer>(this.api.url('/v1/me/manufacturer'));
   }

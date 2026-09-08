@@ -19,4 +19,10 @@ module.exports = {
     pathRewrite: { '^/api': '' },
     logLevel: 'warn',
   },
+  '/uploads': {
+    target: apiTarget(),
+    secure: false,
+    changeOrigin: true,
+    logLevel: 'warn',
+  },
 };
