@@ -86,7 +86,7 @@ doc-clean:
 		> docs/api-rust/README.md
 
 run-api:
-	FOODTECH_BIND=$(FOODTECH_BIND) $(CARGO) run -p foodtech-api
+	FOODTECH_BIND=$(FOODTECH_BIND) DATABASE_URL=$(DATABASE_URL) $(CARGO) run -p foodtech-api --bin foodtech-api
 
 shop-angular:
 	npm --prefix shops/angular start
