@@ -149,7 +149,7 @@ impl From<MyListRow> for EquipmentListItem {
             manufacturer_name: row.manufacturer_name,
             image_url: row
                 .image_url
-                .unwrap_or_else(|| "/img/no-image.png".to_owned()),
+                .unwrap_or_else(|| "/images/no-image.png".to_owned()),
         }
     }
 }

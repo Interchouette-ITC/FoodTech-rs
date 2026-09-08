@@ -93,12 +93,16 @@ WHERE i.slug = 'dairy'
   );
 
 INSERT INTO equipment_image (equipment_id, url, alt_text, is_primary, sort_order)
-SELECT e.id, '/img/no-image.png', 'Planetary Mixer PM-200', TRUE, 1
+SELECT e.id, '/images/no-image.png', 'Planetary Mixer PM-200', TRUE, 1
 FROM equipment e
 WHERE e.slug = 'planetary-mixer-pm-200'
   AND NOT EXISTS (
       SELECT 1 FROM equipment_image img WHERE img.equipment_id = e.id
   );
+
+UPDATE equipment_image
+SET url = '/images/no-image.png'
+WHERE url = '/img/no-image.png';
 
 INSERT INTO equipment_spec (equipment_id, spec_key, spec_value, unit, sort_order)
 SELECT e.id, 'Bowl capacity', '200', 'L', 1
