@@ -31,8 +31,23 @@ body.ft-shop {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  margin: 0;
+}
+
+/* Angular root + shop shell must participate in the sticky-footer flex chain. */
+body.ft-shop ft-root,
+body.ft-shop ft-shop-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: 100vh;
+  width: 100%;
 }
 
 body.ft-shop main.container {
   flex: 1 0 auto;
+}
+
+body.ft-shop footer {
+  flex-shrink: 0;
 }

@@ -48,7 +48,6 @@ body {
 main.container {
   padding-top: 1.5rem;
   padding-bottom: 3rem;
-  min-height: calc(100vh - 140px);
 }
 
 /* ====== FOOTER ====== */
