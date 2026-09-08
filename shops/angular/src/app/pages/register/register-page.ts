@@ -4,50 +4,82 @@ import { Router, RouterLink } from '@angular/router';
 
 import { FoodtechApi } from '../../api/foodtech.api';
 import { AuthStore } from '../../core/auth.store';
+import { LocaleStore } from '../../i18n/locale.store';
 
 @Component({
   selector: 'ft-register-page',
   imports: [FormsModule, RouterLink],
   template: `
-    <h1>Register</h1>
-    <form (ngSubmit)="submit()">
-      <label class="ft-field"
-        ><span>Email</span><input type="email" [(ngModel)]="email" name="email" required
-      /></label>
-      <label class="ft-field"
-        ><span>Password</span
-        ><input type="password" [(ngModel)]="password" name="password" required minlength="8"
-      /></label>
-      <label class="ft-field"
-        ><span>First name</span><input [(ngModel)]="firstName" name="first" required
-      /></label>
-      <label class="ft-field"
-        ><span>Last name</span><input [(ngModel)]="lastName" name="last" required
-      /></label>
-      <label class="ft-field"
-        ><span>Company</span><input [(ngModel)]="company" name="company" required
-      /></label>
-      @if (error()) {
-        <p class="ft-error">{{ error() }}</p>
-      }
-      <button class="ft-btn" type="submit" [disabled]="busy()">Create account</button>
-    </form>
-    <p><a routerLink="/login">Already registered?</a></p>
-  `,
-  styles: `
-    h1 {
-      font-family: var(--ft-display);
-      font-weight: 400;
-    }
-    form {
-      max-width: 28rem;
-    }
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <h1 class="h3">{{ i18n.t('registerTitle') }}</h1>
+        <form (ngSubmit)="submit()">
+          <div class="mb-3">
+            <label class="form-label" for="reg-email">{{ i18n.t('contactEmail') }}</label>
+            <input
+              id="reg-email"
+              class="form-control"
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="reg-password">{{ i18n.t('password') }}</label>
+            <input
+              id="reg-password"
+              class="form-control"
+              type="password"
+              [(ngModel)]="password"
+              name="password"
+              required
+              minlength="8"
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="reg-first">{{ i18n.t('firstName') }}</label>
+            <input
+              id="reg-first"
+              class="form-control"
+              [(ngModel)]="firstName"
+              name="first"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="reg-last">{{ i18n.t('lastName') }}</label>
+            <input id="reg-last" class="form-control" [(ngModel)]="lastName" name="last" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="reg-company">{{ i18n.t('company') }}</label>
+            <input
+              id="reg-company"
+              class="form-control"
+              [(ngModel)]="company"
+              name="company"
+              required
+            />
+          </div>
+          @if (error()) {
+            <p class="text-danger">{{ error() }}</p>
+          }
+          <button class="btn btn-primary" type="submit" [disabled]="busy()">
+            {{ i18n.t('registerSubmit') }}
+          </button>
+        </form>
+        <p class="mt-3">
+          <a routerLink="/login">{{ i18n.t('alreadyRegistered') }}</a>
+        </p>
+      </div>
+    </div>
   `,
 })
 export class RegisterPage {
   private readonly api = inject(FoodtechApi);
   private readonly auth = inject(AuthStore);
   private readonly router = inject(Router);
+  readonly i18n = inject(LocaleStore);
 
   email = '';
   password = '';
@@ -76,7 +108,7 @@ export class RegisterPage {
         },
         error: () => {
           this.busy.set(false);
-          this.error.set('Could not register. Check the form and try again.');
+          this.error.set(this.i18n.t('registerError'));
         },
       });
   }

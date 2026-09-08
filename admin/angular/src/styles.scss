@@ -123,3 +123,26 @@ select {
   padding: 1rem;
   margin-bottom: 1rem;
 }
+
+.ft-lang-switch {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.ft-lang-switch button {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.35rem;
+  line-height: 1;
+  font-size: 1.15rem;
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.ft-lang-switch button.active {
+  opacity: 1;
+  border-color: rgba(31, 111, 91, 0.45);
+  background: rgba(31, 111, 91, 0.08);
+}

@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 
 import { FoodtechAdminApi } from '../../api/foodtech-admin.api';
 import { AdminUser, Manufacturer } from '../../api/models';
+import { LocaleStore } from '../../i18n/locale.store';
 
 const ROLE_OPTIONS = ['Admin', 'Moderator', 'Manager', 'User'];
 
@@ -10,17 +11,17 @@ const ROLE_OPTIONS = ['Admin', 'Moderator', 'Manager', 'User'];
   selector: 'ft-users-page',
   imports: [FormsModule],
   template: `
-    <h1>Users</h1>
+    <h1>{{ i18n.t('usersTitle') }}</h1>
     @if (error()) {
       <p class="ft-error">{{ error() }}</p>
     }
     <table class="ft-table">
       <thead>
         <tr>
-          <th>Email</th>
-          <th>Name</th>
-          <th>Roles</th>
-          <th>Manufacturer</th>
+          <th>{{ i18n.t('colEmail') }}</th>
+          <th>{{ i18n.t('colName') }}</th>
+          <th>{{ i18n.t('colRoles') }}</th>
+          <th>{{ i18n.t('colManufacturer') }}</th>
           <th></th>
         </tr>
       </thead>
@@ -49,7 +50,7 @@ const ROLE_OPTIONS = ['Admin', 'Moderator', 'Manager', 'User'];
                 (ngModelChange)="setManufacturer(user, $event)"
                 [name]="'mfg-' + user.id"
               >
-                <option [ngValue]="null">None</option>
+                <option [ngValue]="null">{{ i18n.t('none') }}</option>
                 @for (m of manufacturers(); track m.id) {
                   <option [ngValue]="m.id">{{ m.name }}</option>
                 }
@@ -57,7 +58,7 @@ const ROLE_OPTIONS = ['Admin', 'Moderator', 'Manager', 'User'];
             </td>
             <td>
               <button class="ft-btn secondary" type="button" (click)="saveRoles(user)">
-                Save roles
+                {{ i18n.t('saveRoles') }}
               </button>
             </td>
           </tr>
@@ -80,6 +81,7 @@ const ROLE_OPTIONS = ['Admin', 'Moderator', 'Manager', 'User'];
 })
 export class UsersPage implements OnInit {
   private readonly api = inject(FoodtechAdminApi);
+  readonly i18n = inject(LocaleStore);
 
   readonly roleOptions = ROLE_OPTIONS;
   readonly items = signal<AdminUser[]>([]);
@@ -104,7 +106,7 @@ export class UsersPage implements OnInit {
           this.draftRoles.set(user.id, [...user.roles]);
         }
       },
-      error: () => this.error.set('Could not load users.'),
+      error: () => this.error.set(this.i18n.t('loadUsersFailed')),
     });
   }
 
@@ -121,14 +123,14 @@ export class UsersPage implements OnInit {
     const roles = this.draftRoles.get(user.id) ?? user.roles;
     this.api.setUserRoles(user.id, roles).subscribe({
       next: () => this.reload(),
-      error: () => this.error.set('Could not save roles.'),
+      error: () => this.error.set(this.i18n.t('saveRolesFailed')),
     });
   }
 
   setManufacturer(user: AdminUser, manufacturerId: number | null): void {
     this.api.setUserManufacturer(user.id, manufacturerId).subscribe({
       next: () => this.reload(),
-      error: () => this.error.set('Could not assign manufacturer.'),
+      error: () => this.error.set(this.i18n.t('assignManufacturerFailed')),
     });
   }
 }

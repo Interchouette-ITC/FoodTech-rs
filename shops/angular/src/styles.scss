@@ -1,95 +1,38 @@
-:root {
-  --ft-bg: #e8eef0;
-  --ft-ink: #14201c;
-  --ft-muted: #4d615a;
-  --ft-accent: #0f6b5c;
-  --ft-line: #c5d2cd;
-  --ft-card: #f7fbfa;
-  --ft-shadow: 0 18px 40px rgba(20, 32, 28, 0.08);
-  --ft-font: 'DM Sans', system-ui, sans-serif;
-  --ft-display: 'Instrument Serif', Georgia, serif;
-}
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import './styles/site.css';
+@import './styles/stylescreate.css';
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  background:
-    radial-gradient(circle at 12% 8%, #d7ebe4 0%, transparent 42%),
-    radial-gradient(circle at 88% 0%, #cfe0ea 0%, transparent 38%), var(--ft-bg);
-  color: var(--ft-ink);
-  font-family: var(--ft-font);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-.ft-container {
-  width: min(1120px, calc(100% - 2rem));
-  margin-inline: auto;
-}
-
-.ft-btn {
+/* Flag switcher (app chrome) */
+.ft-lang-switch {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  border: 0;
-  border-radius: 0.55rem;
-  padding: 0.7rem 1.2rem;
-  background: var(--ft-accent);
-  color: #f7fffc;
-  cursor: pointer;
-}
-
-.ft-btn.secondary {
-  background: transparent;
-  color: var(--ft-ink);
-  border: 1px solid var(--ft-line);
-}
-
-.ft-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.ft-field {
-  display: grid;
   gap: 0.35rem;
-  margin-bottom: 0.9rem;
+  align-items: center;
 }
 
-.ft-field input,
-.ft-field textarea,
-.ft-field select {
-  border: 1px solid var(--ft-line);
-  border-radius: 0.7rem;
-  padding: 0.7rem 0.85rem;
-  background: #fff;
+.ft-lang-switch button {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.35rem;
+  line-height: 1;
+  font-size: 1.15rem;
+  cursor: pointer;
+  opacity: 0.55;
 }
 
-.ft-error {
-  color: #9b2c2c;
-  margin: 0.5rem 0;
+.ft-lang-switch button.active {
+  opacity: 1;
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.ft-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+body.ft-shop {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.ft-shop main.container {
+  flex: 1 0 auto;
 }

@@ -3,49 +3,63 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
 import { FoodtechApi } from '../../api/foodtech.api';
+import { LocaleStore } from '../../i18n/locale.store';
 
 @Component({
   selector: 'ft-contact-page',
   imports: [FormsModule],
   template: `
-    <h1>Contact</h1>
-    <p>Send a request about a listing or a general inquiry.</p>
-    <form (ngSubmit)="submit()">
-      <label class="ft-field"
-        ><span>Name</span><input [(ngModel)]="name" name="name" required
-      /></label>
-      <label class="ft-field"
-        ><span>Email</span><input type="email" [(ngModel)]="email" name="email"
-      /></label>
-      <label class="ft-field"><span>Phone</span><input [(ngModel)]="phone" name="phone" /></label>
-      <label class="ft-field"
-        ><span>Company</span><input [(ngModel)]="company" name="company"
-      /></label>
-      <label class="ft-field"
-        ><span>Message</span><textarea rows="5" [(ngModel)]="message" name="message"></textarea>
-      </label>
+    <h1 class="h3">{{ i18n.t('contactTitle') }}</h1>
+    <p class="text-muted">{{ i18n.t('contactLead') }}</p>
+    <form class="col-lg-7" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label class="form-label" for="contact-name">{{ i18n.t('contactName') }}</label>
+        <input id="contact-name" class="form-control" [(ngModel)]="name" name="name" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="contact-email">{{ i18n.t('contactEmail') }}</label>
+        <input
+          id="contact-email"
+          class="form-control"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+        />
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="contact-phone">{{ i18n.t('contactPhone') }}</label>
+        <input id="contact-phone" class="form-control" [(ngModel)]="phone" name="phone" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="contact-company">{{ i18n.t('contactCompany') }}</label>
+        <input id="contact-company" class="form-control" [(ngModel)]="company" name="company" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="contact-message">{{ i18n.t('contactMessage') }}</label>
+        <textarea
+          id="contact-message"
+          class="form-control"
+          rows="5"
+          [(ngModel)]="message"
+          name="message"
+        ></textarea>
+      </div>
       @if (error()) {
-        <p class="ft-error">{{ error() }}</p>
+        <p class="text-danger">{{ error() }}</p>
       }
       @if (done()) {
-        <p>Request sent (id {{ done() }}).</p>
+        <p class="text-success">{{ i18n.t('contactSent', { id: done() ?? 0 }) }}</p>
       }
-      <button class="ft-btn" type="submit" [disabled]="busy()">Send</button>
+      <button class="btn btn-primary" type="submit" [disabled]="busy()">
+        {{ i18n.t('contactSend') }}
+      </button>
     </form>
-  `,
-  styles: `
-    h1 {
-      font-family: var(--ft-display);
-      font-weight: 400;
-    }
-    form {
-      max-width: 32rem;
-    }
   `,
 })
 export class ContactPage implements OnInit {
   private readonly api = inject(FoodtechApi);
   private readonly route = inject(ActivatedRoute);
+  readonly i18n = inject(LocaleStore);
 
   name = '';
   email = '';
@@ -83,7 +97,7 @@ export class ContactPage implements OnInit {
         },
         error: () => {
           this.busy.set(false);
-          this.error.set('Could not send the request.');
+          this.error.set(this.i18n.t('contactError'));
         },
       });
   }
