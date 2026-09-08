@@ -69,6 +69,16 @@ import { LocaleStore } from '../i18n/locale.store';
                   </a>
                 </li>
                 <li class="nav-item">
+                  <a class="nav-link" routerLink="/my-contacts" routerLinkActive="active">
+                    <i class="bi bi-inbox"></i> {{ i18n.t('navMyContacts') }}
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" routerLink="/manufacturer" routerLinkActive="active">
+                    <i class="bi bi-building"></i> {{ i18n.t('navManufacturer') }}
+                  </a>
+                </li>
+                <li class="nav-item">
                   <button
                     type="button"
                     class="nav-link btn btn-link text-danger"
