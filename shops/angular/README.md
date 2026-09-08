@@ -18,6 +18,17 @@ npm start
 Dev proxy: browser `/api/*` → API root (`FOODTECH_BIND`, default `127.0.0.1:8080`).
 Override with `FOODTECH_API_PROXY=http://127.0.0.1:8090`.
 
+## Quality gates
+
+```bash
+npm run format:check
+npm run lint
+npm test -- --watch=false
+npm run build
+```
+
+Or from the repo root: `make angular-ci`.
+
 ## What it covers
 
 - Catalog list + industry filter + search

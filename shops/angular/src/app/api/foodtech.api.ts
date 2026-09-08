@@ -14,7 +14,9 @@ import {
 export class FoodtechApi {
   private readonly api = inject(ApiClient);
 
-  listEquipment(params: Record<string, string | number | undefined> = {}): Observable<EquipmentListResponse> {
+  listEquipment(
+    params: Record<string, string | number | undefined> = {},
+  ): Observable<EquipmentListResponse> {
     const query = new URLSearchParams();
     for (const [key, value] of Object.entries(params)) {
       if (value !== undefined && value !== '') {
@@ -26,7 +28,9 @@ export class FoodtechApi {
   }
 
   getEquipment(key: string): Observable<EquipmentDetail> {
-    return this.api.http.get<EquipmentDetail>(this.api.url(`/v1/equipment/${encodeURIComponent(key)}`));
+    return this.api.http.get<EquipmentDetail>(
+      this.api.url(`/v1/equipment/${encodeURIComponent(key)}`),
+    );
   }
 
   lookups(): Observable<Lookups> {

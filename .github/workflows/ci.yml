@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       code: ${{ steps.filter.outputs.code }}
+      angular: ${{ steps.filter.outputs.angular }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -36,6 +37,11 @@ jobs:
               - "**"
               - "!**/*.md"
               - "!.github/ISSUE_TEMPLATE/**"
+            angular:
+              - "shops/angular/**"
+              - "admin/angular/**"
+              - "Makefile"
+              - ".github/workflows/ci.yml"
 
   lint-test-doc:
     name: fmt · clippy · test · rustdoc
@@ -69,6 +75,24 @@ jobs:
           branch: gh-pages
           clean: true
           commit-message: "Deploy documentation for ${{ github.sha }}"
+
+  angular:
+    name: angular · lint · vitest · build
+    needs: changes
+    if: needs.changes.outputs.angular == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            shops/angular/package-lock.json
+            admin/angular/package-lock.json
+      - name: Shop + admin gates
+        run: make angular-ci
 
   coverage:
     name: coverage
