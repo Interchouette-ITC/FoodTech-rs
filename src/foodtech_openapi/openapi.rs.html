@@ -10,13 +10,19 @@
 <a href=#10 id=10 data-nosnippet>10</a>        <span class="macro">eprintln!</span>(<span class="string">"openapi version missing or unexpected"</span>);
 <a href=#11 id=11 data-nosnippet>11</a>        <span class="kw">return </span>ExitCode::FAILURE;
 <a href=#12 id=12 data-nosnippet>12</a>    }
-<a href=#13 id=13 data-nosnippet>13</a>    <span class="kw">for </span>path <span class="kw">in </span>[<span class="string">"/v1/equipment"</span>, <span class="string">"/v1/me/equipment"</span>, <span class="string">"/v1/admin/industries"</span>] {
-<a href=#14 id=14 data-nosnippet>14</a>        <span class="kw">if </span>doc[<span class="string">"paths"</span>][path].is_null() {
-<a href=#15 id=15 data-nosnippet>15</a>            <span class="macro">eprintln!</span>(<span class="string">"missing {path} path"</span>);
-<a href=#16 id=16 data-nosnippet>16</a>            <span class="kw">return </span>ExitCode::FAILURE;
-<a href=#17 id=17 data-nosnippet>17</a>        }
-<a href=#18 id=18 data-nosnippet>18</a>    }
-<a href=#19 id=19 data-nosnippet>19</a>    <span class="macro">println!</span>(<span class="string">"openapi/openapi.json ok"</span>);
-<a href=#20 id=20 data-nosnippet>20</a>    ExitCode::SUCCESS
-<a href=#21 id=21 data-nosnippet>21</a>}
+<a href=#13 id=13 data-nosnippet>13</a>    <span class="kw">for </span>path <span class="kw">in </span>[
+<a href=#14 id=14 data-nosnippet>14</a>        <span class="string">"/v1/equipment"</span>,
+<a href=#15 id=15 data-nosnippet>15</a>        <span class="string">"/v1/me/equipment"</span>,
+<a href=#16 id=16 data-nosnippet>16</a>        <span class="string">"/v1/me/manufacturer"</span>,
+<a href=#17 id=17 data-nosnippet>17</a>        <span class="string">"/v1/me/contact-requests"</span>,
+<a href=#18 id=18 data-nosnippet>18</a>        <span class="string">"/v1/admin/industries"</span>,
+<a href=#19 id=19 data-nosnippet>19</a>    ] {
+<a href=#20 id=20 data-nosnippet>20</a>        <span class="kw">if </span>doc[<span class="string">"paths"</span>][path].is_null() {
+<a href=#21 id=21 data-nosnippet>21</a>            <span class="macro">eprintln!</span>(<span class="string">"missing {path} path"</span>);
+<a href=#22 id=22 data-nosnippet>22</a>            <span class="kw">return </span>ExitCode::FAILURE;
+<a href=#23 id=23 data-nosnippet>23</a>        }
+<a href=#24 id=24 data-nosnippet>24</a>    }
+<a href=#25 id=25 data-nosnippet>25</a>    <span class="macro">println!</span>(<span class="string">"openapi/openapi.json ok"</span>);
+<a href=#26 id=26 data-nosnippet>26</a>    ExitCode::SUCCESS
+<a href=#27 id=27 data-nosnippet>27</a>}
 </code></pre></div></section></main></body></html>

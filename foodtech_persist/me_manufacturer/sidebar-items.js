@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["create_my_manufacturer","get_my_manufacturer","update_my_manufacturer","user_manufacturer_id"]};

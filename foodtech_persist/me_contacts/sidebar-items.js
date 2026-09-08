@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["list_my_contact_requests","update_my_contact_status"],"struct":["MyContactPage","MyContactRequest"]};
