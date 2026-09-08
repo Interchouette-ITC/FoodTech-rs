@@ -27,6 +27,8 @@ pub struct AuthUser {
     pub last_name: String,
     /// Company.
     pub company: String,
+    /// Linked manufacturer id.
+    pub manufacturer_id: Option<i32>,
     /// Role names.
     pub roles: Vec<String>,
 }
@@ -70,26 +72,18 @@ pub async fn find_user_by_email(
     pool: &PgPool,
     email: &str,
 ) -> Result<Option<AuthUser>, PersistError> {
-    let row: Option<(Uuid, String, String, String, String, String)> = sqlx::query_as(
-        "SELECT id, email, password_hash, first_name, last_name, company
+    let row: Option<AuthUserRow> = sqlx::query_as(
+        "SELECT id, email, password_hash, first_name, last_name, company, manufacturer_id
          FROM app_user WHERE email = $1",
     )
     .bind(email)
     .fetch_optional(pool)
     .await?;
-    let Some((id, email, password_hash, first_name, last_name, company)) = row else {
+    let Some(row) = row else {
         return Ok(None);
     };
-    let roles = load_roles(pool, id).await?;
-    Ok(Some(AuthUser {
-        id,
-        email,
-        password_hash,
-        first_name,
-        last_name,
-        company,
-        roles,
-    }))
+    let roles = load_roles(pool, row.id).await?;
+    Ok(Some(row.into_auth_user(roles)))
 }
 
 /// Loads a user by id including roles.
@@ -98,26 +92,18 @@ pub async fn find_user_by_email(
 ///
 /// Returns [`PersistError::Sqlx`] on query failure.
 pub async fn find_user_by_id(pool: &PgPool, id: Uuid) -> Result<Option<AuthUser>, PersistError> {
-    let row: Option<(Uuid, String, String, String, String, String)> = sqlx::query_as(
-        "SELECT id, email, password_hash, first_name, last_name, company
+    let row: Option<AuthUserRow> = sqlx::query_as(
+        "SELECT id, email, password_hash, first_name, last_name, company, manufacturer_id
          FROM app_user WHERE id = $1",
     )
     .bind(id)
     .fetch_optional(pool)
     .await?;
-    let Some((id, email, password_hash, first_name, last_name, company)) = row else {
+    let Some(row) = row else {
         return Ok(None);
     };
-    let roles = load_roles(pool, id).await?;
-    Ok(Some(AuthUser {
-        id,
-        email,
-        password_hash,
-        first_name,
-        last_name,
-        company,
-        roles,
-    }))
+    let roles = load_roles(pool, row.id).await?;
+    Ok(Some(row.into_auth_user(roles)))
 }
 
 /// Registers a new user with the `User` role.
@@ -239,6 +225,32 @@ async fn load_roles(pool: &PgPool, user_id: Uuid) -> Result<Vec<String>, Persist
     .fetch_all(pool)
     .await?;
     Ok(rows.into_iter().map(|(name,)| name).collect())
+}
+
+#[derive(sqlx::FromRow)]
+struct AuthUserRow {
+    id: Uuid,
+    email: String,
+    password_hash: String,
+    first_name: String,
+    last_name: String,
+    company: String,
+    manufacturer_id: Option<i32>,
+}
+
+impl AuthUserRow {
+    fn into_auth_user(self, roles: Vec<String>) -> AuthUser {
+        AuthUser {
+            id: self.id,
+            email: self.email,
+            password_hash: self.password_hash,
+            first_name: self.first_name,
+            last_name: self.last_name,
+            company: self.company,
+            manufacturer_id: self.manufacturer_id,
+            roles,
+        }
+    }
 }
 
 #[cfg(test)]

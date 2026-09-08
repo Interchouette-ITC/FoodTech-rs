@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { FoodtechApi } from '../../api/foodtech.api';
 import { EquipmentDetail, EquipmentWriteBody, Lookups } from '../../api/models';
+import { AuthStore } from '../../core/auth.store';
 import { LocaleStore } from '../../i18n/locale.store';
 
 interface SpecDraft {
@@ -74,6 +75,13 @@ interface SpecDraft {
             <option [ngValue]="item.id">{{ item.name }}</option>
           }
         </select>
+        <div class="form-text">
+          @if (auth.me()?.manufacturer_id) {
+            <a routerLink="/manufacturer">{{ i18n.t('mfrEditLink') }}</a>
+          } @else {
+            <a routerLink="/manufacturer">{{ i18n.t('mfrCreateLink') }}</a>
+          }
+        </div>
       </div>
       <div class="col-lg-6">
         <label class="form-label" for="eq-short">{{ i18n.t('equipmentShortDescription') }}</label>
@@ -216,6 +224,7 @@ export class EquipmentEditPage implements OnInit {
   private readonly api = inject(FoodtechApi);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  readonly auth = inject(AuthStore);
   readonly i18n = inject(LocaleStore);
 
   readonly editingId = signal<number | null>(null);

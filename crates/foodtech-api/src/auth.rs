@@ -64,6 +64,8 @@ pub struct MeResponse {
     pub last_name: String,
     /// Company.
     pub company: String,
+    /// Linked manufacturer id.
+    pub manufacturer_id: Option<i32>,
     /// Role names.
     pub roles: Vec<String>,
 }
@@ -220,6 +222,7 @@ fn me_response(user: &AuthUser) -> MeResponse {
         first_name: user.first_name.clone(),
         last_name: user.last_name.clone(),
         company: user.company.clone(),
+        manufacturer_id: user.manufacturer_id,
         roles: user.roles.clone(),
     }
 }
