@@ -291,6 +291,7 @@ mod tests {
 
     use crate::health::HealthResponse;
     use crate::listen::app_with_query;
+    use crate::upload::UploadState;
 
     fn test_pool() -> PgPool {
         PgPoolOptions::new()
@@ -299,10 +300,19 @@ mod tests {
             .expect("lazy pool")
     }
 
+    fn test_state() -> web::Data<UploadState> {
+        let dir = std::env::temp_dir().join("foodtech-test-uploads");
+        let _ = std::fs::create_dir_all(dir.join("equipment"));
+        web::Data::new(UploadState {
+            pool: test_pool(),
+            uploads_dir: dir,
+        })
+    }
+
     #[tokio::test]
     async fn healthz_via_serenade_kernel() {
         let kernel = web::Data::new(foodtech_http_kernel(test_pool()));
-        let app = actix_test::init_service(app_with_query(kernel)).await;
+        let app = actix_test::init_service(app_with_query(kernel, test_state())).await;
         let req = actix_test::TestRequest::get().uri("/healthz").to_request();
         let resp = actix_test::call_service(&app, req).await;
         assert!(resp.status().is_success());

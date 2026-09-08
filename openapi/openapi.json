@@ -437,30 +437,40 @@
     },
     "/v1/me/equipment/{id}/images": {
       "post": {
-        "summary": "Add image URL to my equipment",
+        "summary": "Add equipment image by URL",
         "operationId": "addMyEquipmentImage",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "name": "id",
             "in": "path",
             "required": true,
-            "schema": {
-              "type": "integer"
-            }
+            "schema": { "type": "integer" }
           }
         ],
         "responses": {
-          "201": {
-            "description": "Created"
-          },
-          "404": {
-            "description": "Not found"
+          "201": { "description": "Created" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/v1/me/equipment/{id}/images/upload": {
+      "post": {
+        "summary": "Upload equipment image file (multipart)",
+        "operationId": "uploadMyEquipmentImage",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
           }
+        ],
+        "responses": {
+          "201": { "description": "Created" },
+          "400": { "description": "Invalid file" },
+          "401": { "description": "Unauthorized" }
         }
       }
     },

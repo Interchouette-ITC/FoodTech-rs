@@ -191,6 +191,40 @@ interface SpecDraft {
               </div>
             }
           </div>
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-md-8">
+              <label class="form-label" for="img-file">{{ i18n.t('equipmentUploadFile') }}</label>
+              <input
+                id="img-file"
+                class="form-control"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                (change)="onFileSelected($event)"
+              />
+            </div>
+            <div class="col-md-4">
+              <div class="form-check mb-2">
+                <input
+                  id="img-primary"
+                  class="form-check-input"
+                  type="checkbox"
+                  [(ngModel)]="uploadAsPrimary"
+                  name="uploadPrimary"
+                />
+                <label class="form-check-label" for="img-primary">{{
+                  i18n.t('equipmentPrimary')
+                }}</label>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline-primary w-100"
+                (click)="uploadFile()"
+                [disabled]="!selectedFile"
+              >
+                {{ i18n.t('equipmentUpload') }}
+              </button>
+            </div>
+          </div>
           <div class="row g-2 align-items-end">
             <div class="col-md-6">
               <label class="form-label" for="img-url">{{ i18n.t('equipmentImageUrl') }}</label>
@@ -244,6 +278,8 @@ export class EquipmentEditPage implements OnInit {
   specs: SpecDraft[] = [];
   newImageUrl = '';
   newImageAlt = '';
+  selectedFile: File | null = null;
+  uploadAsPrimary = false;
 
   ngOnInit(): void {
     this.api.lookups().subscribe({
@@ -343,6 +379,31 @@ export class EquipmentEditPage implements OnInit {
         this.error.set(this.i18n.t('myEquipmentSaveFailed'));
       },
     });
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.selectedFile = input.files?.[0] ?? null;
+  }
+
+  uploadFile(): void {
+    const id = this.editingId();
+    const file = this.selectedFile;
+    if (id === null || !file) {
+      return;
+    }
+    this.api
+      .uploadMyEquipmentImage(id, file, this.uploadAsPrimary || this.images().length === 0)
+      .subscribe({
+        next: () => {
+          this.selectedFile = null;
+          this.uploadAsPrimary = false;
+          this.api.getMyEquipment(id).subscribe({
+            next: (detail) => this.images.set(detail.images),
+          });
+        },
+        error: () => this.error.set(this.i18n.t('myEquipmentSaveFailed')),
+      });
   }
 
   addImage(): void {
