@@ -8,7 +8,7 @@ FOODTECH_BIND ?= 127.0.0.1:8080
 DATABASE_URL ?= postgres://foodtech:foodtech@127.0.0.1:5433/foodtech
 COMPOSE ?= docker compose -f docker/compose.yml
 
-.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check run-api shop-angular admin-angular db-up db-down db-wait db-migrate db-seed ci
+.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check run-api shop-angular admin-angular angular-ci db-up db-down db-wait db-migrate db-seed ci
 
 .DEFAULT_GOAL := help
 
@@ -24,6 +24,7 @@ help:
 	@echo "  make run-api        Serenade listen on FOODTECH_BIND ($(FOODTECH_BIND))"
 	@echo "  make shop-angular   ng serve public shop (port 4242)"
 	@echo "  make admin-angular  ng serve admin back-office (port 4243)"
+	@echo "  make angular-ci     format + lint + vitest + build (shop and admin)"
 	@echo "  make db-up          start local Postgres (compose, host :5433)"
 	@echo "  make db-down        stop local Postgres"
 	@echo "  make db-migrate     apply SQLx migrations"
@@ -92,6 +93,18 @@ shop-angular:
 
 admin-angular:
 	npm --prefix admin/angular start
+
+angular-ci:
+	npm --prefix shops/angular ci --no-fund --no-audit
+	npm --prefix shops/angular run format:check
+	npm --prefix shops/angular run lint
+	npm --prefix shops/angular test -- --watch=false
+	npm --prefix shops/angular run build
+	npm --prefix admin/angular ci --no-fund --no-audit
+	npm --prefix admin/angular run format:check
+	npm --prefix admin/angular run lint
+	npm --prefix admin/angular test -- --watch=false
+	npm --prefix admin/angular run build
 
 db-up:
 	$(COMPOSE) up -d

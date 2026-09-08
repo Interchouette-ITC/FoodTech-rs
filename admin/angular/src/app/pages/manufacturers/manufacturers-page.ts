@@ -10,11 +10,17 @@ import { Manufacturer } from '../../api/models';
   template: `
     <h1>Manufacturers</h1>
     <div class="ft-panel">
-      <h2>{{ editingId() == null ? 'Create' : 'Edit' }}</h2>
+      <h2>{{ editingId() === null ? 'Create' : 'Edit' }}</h2>
       <form (ngSubmit)="save()">
-        <label class="ft-field"><span>Name</span><input [(ngModel)]="name" name="name" required /></label>
-        <label class="ft-field"><span>Country</span><input [(ngModel)]="country" name="country" /></label>
-        <label class="ft-field"><span>Website</span><input [(ngModel)]="website" name="website" /></label>
+        <label class="ft-field"
+          ><span>Name</span><input [(ngModel)]="name" name="name" required
+        /></label>
+        <label class="ft-field"
+          ><span>Country</span><input [(ngModel)]="country" name="country"
+        /></label>
+        <label class="ft-field"
+          ><span>Website</span><input [(ngModel)]="website" name="website"
+        /></label>
         <label class="ft-field"
           ><span>Contact email</span><input [(ngModel)]="contactEmail" name="email"
         /></label>
@@ -24,14 +30,18 @@ import { Manufacturer } from '../../api/models';
         <label class="ft-field"
           ><span>Contact person</span><input [(ngModel)]="contactPerson" name="person"
         /></label>
-        <label class="ft-field"><span>Address</span><textarea rows="2" [(ngModel)]="address" name="address"></textarea></label>
-        <label class="ft-field"><span>Notes</span><textarea rows="2" [(ngModel)]="notes" name="notes"></textarea></label>
+        <label class="ft-field"
+          ><span>Address</span><textarea rows="2" [(ngModel)]="address" name="address"></textarea>
+        </label>
+        <label class="ft-field"
+          ><span>Notes</span><textarea rows="2" [(ngModel)]="notes" name="notes"></textarea>
+        </label>
         @if (error()) {
           <p class="ft-error">{{ error() }}</p>
         }
         <div class="ft-actions">
           <button class="ft-btn" type="submit">Save</button>
-          @if (editingId() != null) {
+          @if (editingId() !== null) {
             <button class="ft-btn secondary" type="button" (click)="resetForm()">Cancel</button>
           }
         </div>
@@ -140,7 +150,7 @@ export class ManufacturersPage implements OnInit {
       },
       error: () => this.error.set('Save failed.'),
     };
-    if (id == null) {
+    if (id === null) {
       this.api.createManufacturer(body).subscribe(onDone);
     } else {
       this.api.updateManufacturer(id, body).subscribe(onDone);

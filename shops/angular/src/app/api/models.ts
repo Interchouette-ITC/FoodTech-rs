@@ -33,19 +33,19 @@ export interface EquipmentDetail {
   manufacturer_name: string | null;
   manufacturer_website: string | null;
   is_published: boolean;
-  images: Array<{ id: number; url: string; alt_text: string | null; is_primary: boolean }>;
-  specs: Array<{
+  images: { id: number; url: string; alt_text: string | null; is_primary: boolean }[];
+  specs: {
     id: number;
     spec_key: string;
     spec_value: string;
     unit: string | null;
-  }>;
+  }[];
 }
 
 export interface Lookups {
-  industries: Array<{ id: number; name: string; slug: string }>;
-  equipment_categories: Array<{ id: number; name: string; slug: string; parent_id: number | null }>;
-  manufacturers: Array<{ id: number; name: string }>;
+  industries: { id: number; name: string; slug: string }[];
+  equipment_categories: { id: number; name: string; slug: string; parent_id: number | null }[];
+  manufacturers: { id: number; name: string }[];
 }
 
 export interface TokenResponse {
