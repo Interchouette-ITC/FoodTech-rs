@@ -15,6 +15,7 @@ fn main() -> ExitCode {
         "/v1/me/equipment",
         "/v1/me/manufacturer",
         "/v1/me/contact-requests",
+        "/v1/me/equipment/{id}/images/upload",
         "/v1/admin/industries",
     ] {
         if doc["paths"][path].is_null() {
