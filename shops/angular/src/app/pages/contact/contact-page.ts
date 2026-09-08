@@ -11,11 +11,19 @@ import { FoodtechApi } from '../../api/foodtech.api';
     <h1>Contact</h1>
     <p>Send a request about a listing or a general inquiry.</p>
     <form (ngSubmit)="submit()">
-      <label class="ft-field"><span>Name</span><input [(ngModel)]="name" name="name" required /></label>
-      <label class="ft-field"><span>Email</span><input type="email" [(ngModel)]="email" name="email" /></label>
+      <label class="ft-field"
+        ><span>Name</span><input [(ngModel)]="name" name="name" required
+      /></label>
+      <label class="ft-field"
+        ><span>Email</span><input type="email" [(ngModel)]="email" name="email"
+      /></label>
       <label class="ft-field"><span>Phone</span><input [(ngModel)]="phone" name="phone" /></label>
-      <label class="ft-field"><span>Company</span><input [(ngModel)]="company" name="company" /></label>
-      <label class="ft-field"><span>Message</span><textarea rows="5" [(ngModel)]="message" name="message"></textarea></label>
+      <label class="ft-field"
+        ><span>Company</span><input [(ngModel)]="company" name="company"
+      /></label>
+      <label class="ft-field"
+        ><span>Message</span><textarea rows="5" [(ngModel)]="message" name="message"></textarea>
+      </label>
       @if (error()) {
         <p class="ft-error">{{ error() }}</p>
       }

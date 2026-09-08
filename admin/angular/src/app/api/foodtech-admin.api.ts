@@ -62,10 +62,7 @@ export class FoodtechAdminApi {
     parent_id?: number | null;
     sort_order?: number;
   }): Observable<{ id: number }> {
-    return this.api.http.post<{ id: number }>(
-      this.api.url('/v1/admin/equipment-categories'),
-      body,
-    );
+    return this.api.http.post<{ id: number }>(this.api.url('/v1/admin/equipment-categories'), body);
   }
 
   updateCategory(
@@ -101,9 +98,7 @@ export class FoodtechAdminApi {
   }
 
   listUsers(page = 1): Observable<PageResponse<AdminUser>> {
-    return this.api.http.get<PageResponse<AdminUser>>(
-      this.api.url(`/v1/admin/users?page=${page}`),
-    );
+    return this.api.http.get<PageResponse<AdminUser>>(this.api.url(`/v1/admin/users?page=${page}`));
   }
 
   setUserRoles(id: string, roles: string[]): Observable<void> {

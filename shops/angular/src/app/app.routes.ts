@@ -24,13 +24,11 @@ export const routes: Routes = [
       },
       {
         path: 'register',
-        loadComponent: () =>
-          import('./pages/register/register-page').then((m) => m.RegisterPage),
+        loadComponent: () => import('./pages/register/register-page').then((m) => m.RegisterPage),
       },
       {
         path: 'contact',
-        loadComponent: () =>
-          import('./pages/contact/contact-page').then((m) => m.ContactPage),
+        loadComponent: () => import('./pages/contact/contact-page').then((m) => m.ContactPage),
       },
       {
         path: 'my-equipment',

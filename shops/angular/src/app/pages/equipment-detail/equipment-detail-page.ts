@@ -39,7 +39,8 @@ import { EquipmentDetail } from '../../api/models';
             <ul>
               @for (spec of item.specs; track spec.id) {
                 <li>
-                  <strong>{{ spec.spec_key }}</strong>: {{ spec.spec_value }}
+                  <strong>{{ spec.spec_key }}</strong
+                  >: {{ spec.spec_value }}
                   @if (spec.unit) {
                     {{ spec.unit }}
                   }

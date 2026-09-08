@@ -10,10 +10,14 @@ import { Industry } from '../../api/models';
   template: `
     <h1>Industries</h1>
     <div class="ft-panel">
-      <h2>{{ editingId() == null ? 'Create' : 'Edit' }}</h2>
+      <h2>{{ editingId() === null ? 'Create' : 'Edit' }}</h2>
       <form (ngSubmit)="save()">
-        <label class="ft-field"><span>Name</span><input [(ngModel)]="name" name="name" required /></label>
-        <label class="ft-field"><span>Slug (optional)</span><input [(ngModel)]="slug" name="slug" /></label>
+        <label class="ft-field"
+          ><span>Name</span><input [(ngModel)]="name" name="name" required
+        /></label>
+        <label class="ft-field"
+          ><span>Slug (optional)</span><input [(ngModel)]="slug" name="slug"
+        /></label>
         <label class="ft-field"
           ><span>Sort order</span><input type="number" [(ngModel)]="sortOrder" name="sort"
         /></label>
@@ -22,7 +26,7 @@ import { Industry } from '../../api/models';
         }
         <div class="ft-actions">
           <button class="ft-btn" type="submit">Save</button>
-          @if (editingId() != null) {
+          @if (editingId() !== null) {
             <button class="ft-btn secondary" type="button" (click)="resetForm()">Cancel</button>
           }
         </div>
@@ -111,7 +115,7 @@ export class IndustriesPage implements OnInit {
       },
       error: () => this.error.set('Save failed.'),
     };
-    if (id == null) {
+    if (id === null) {
       this.api.createIndustry(body).subscribe(onDone);
     } else {
       this.api.updateIndustry(id, body).subscribe(onDone);

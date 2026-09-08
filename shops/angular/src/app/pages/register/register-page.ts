@@ -11,11 +11,22 @@ import { AuthStore } from '../../core/auth.store';
   template: `
     <h1>Register</h1>
     <form (ngSubmit)="submit()">
-      <label class="ft-field"><span>Email</span><input type="email" [(ngModel)]="email" name="email" required /></label>
-      <label class="ft-field"><span>Password</span><input type="password" [(ngModel)]="password" name="password" required minlength="8" /></label>
-      <label class="ft-field"><span>First name</span><input [(ngModel)]="firstName" name="first" required /></label>
-      <label class="ft-field"><span>Last name</span><input [(ngModel)]="lastName" name="last" required /></label>
-      <label class="ft-field"><span>Company</span><input [(ngModel)]="company" name="company" required /></label>
+      <label class="ft-field"
+        ><span>Email</span><input type="email" [(ngModel)]="email" name="email" required
+      /></label>
+      <label class="ft-field"
+        ><span>Password</span
+        ><input type="password" [(ngModel)]="password" name="password" required minlength="8"
+      /></label>
+      <label class="ft-field"
+        ><span>First name</span><input [(ngModel)]="firstName" name="first" required
+      /></label>
+      <label class="ft-field"
+        ><span>Last name</span><input [(ngModel)]="lastName" name="last" required
+      /></label>
+      <label class="ft-field"
+        ><span>Company</span><input [(ngModel)]="company" name="company" required
+      /></label>
       @if (error()) {
         <p class="ft-error">{{ error() }}</p>
       }
