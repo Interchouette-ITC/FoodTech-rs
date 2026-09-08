@@ -3,25 +3,86 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { FoodtechApi } from '../../api/foodtech.api';
 import { EquipmentDetail } from '../../api/models';
+import { LocaleStore } from '../../i18n/locale.store';
 
 @Component({
   selector: 'ft-equipment-detail-page',
   imports: [RouterLink],
   template: `
-    <a routerLink="/" class="back">← Catalog</a>
+    <a routerLink="/" class="text-muted small d-inline-block mb-3">{{ i18n.t('backCatalog') }}</a>
     @if (error()) {
-      <p class="ft-error">{{ error() }}</p>
+      <p class="text-danger">{{ error() }}</p>
     } @else if (detail(); as item) {
-      <article class="detail">
-        <div class="media" [style.backgroundImage]="'url(' + primaryImage(item) + ')'"></div>
-        <div class="copy">
-          <p class="meta">{{ item.industry_name }} · {{ item.category_name }}</p>
-          <h1>{{ item.name }}</h1>
-          <p class="lede">{{ item.short_description }}</p>
-          <p>{{ item.description }}</p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="mb-2">
+            <img
+              [src]="selectedUrl() || fallbackImage(item)"
+              [alt]="item.name"
+              class="img-fluid rounded shadow-sm"
+            />
+          </div>
+          @if (item.images.length > 1) {
+            <div class="row g-2">
+              @for (image of item.images; track image.id) {
+                <div class="col-3">
+                  <button
+                    type="button"
+                    class="btn btn-link p-0 border-0 w-100"
+                    (click)="selectedUrl.set(image.url)"
+                  >
+                    <img
+                      [src]="image.url"
+                      [alt]="image.alt_text || item.name"
+                      class="img-thumbnail"
+                      [class.border-primary]="image.is_primary"
+                      style="height: 70px; object-fit: cover; width: 100%"
+                    />
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+        <div class="col-md-6">
+          <h1 class="h4 mb-1">{{ item.name }}</h1>
+          @if (item.model) {
+            <div class="text-muted mb-2">{{ item.model }}</div>
+          }
+          <div class="mb-2">
+            <span class="badge bg-secondary me-1">{{ item.industry_name }}</span>
+            <span class="badge bg-secondary me-1">{{ item.category_name }}</span>
+            @if (item.manufacturer_name) {
+              <span class="badge bg-info">{{ item.manufacturer_name }}</span>
+            }
+          </div>
+          @if (item.short_description) {
+            <div class="alert alert-info py-2 px-3 small mb-3">{{ item.short_description }}</div>
+          }
+          @if (item.description) {
+            <div class="mb-3">
+              <h6 class="fw-bold mb-1">{{ i18n.t('description') }}</h6>
+              <div class="small">{{ item.description }}</div>
+            </div>
+          }
+          @if (item.specs.length) {
+            <div class="mb-3">
+              <h6 class="fw-bold mb-1">{{ i18n.t('specs') }}</h6>
+              <table class="table table-sm table-striped mb-2">
+                <tbody>
+                  @for (spec of item.specs; track spec.id) {
+                    <tr>
+                      <th class="small">{{ spec.spec_key }}</th>
+                      <td class="small">{{ spec.spec_value }} {{ spec.unit || '' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
           @if (item.manufacturer_name) {
-            <p>
-              Manufacturer:
+            <p class="small">
+              {{ i18n.t('manufacturer') }}:
               @if (item.manufacturer_website) {
                 <a [href]="item.manufacturer_website" target="_blank" rel="noreferrer">{{
                   item.manufacturer_name
@@ -31,81 +92,36 @@ import { EquipmentDetail } from '../../api/models';
               }
             </p>
           }
-          <a class="ft-btn" [routerLink]="['/contact']" [queryParams]="{ equipment_id: item.id }"
-            >Request contact</a
+          <a
+            class="btn btn-primary btn-sm"
+            [routerLink]="['/contact']"
+            [queryParams]="{ equipment_id: item.id }"
+            >{{ i18n.t('request') }}</a
           >
-          @if (item.specs.length) {
-            <h2>Specs</h2>
-            <ul>
-              @for (spec of item.specs; track spec.id) {
-                <li>
-                  <strong>{{ spec.spec_key }}</strong
-                  >: {{ spec.spec_value }}
-                  @if (spec.unit) {
-                    {{ spec.unit }}
-                  }
-                </li>
-              }
-            </ul>
-          }
         </div>
-      </article>
-    }
-  `,
-  styles: `
-    .back {
-      display: inline-block;
-      margin-bottom: 1rem;
-      color: var(--ft-muted);
-    }
-    .detail {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 1.5rem;
-    }
-    @media (max-width: 860px) {
-      .detail {
-        grid-template-columns: 1fr;
-      }
-    }
-    .media {
-      min-height: 320px;
-      border-radius: 1.2rem;
-      background: #d7e0db center / cover no-repeat;
-      border: 1px solid var(--ft-line);
-    }
-    h1 {
-      font-family: var(--ft-display);
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin: 0.2rem 0 0.6rem;
-      font-weight: 400;
-    }
-    .meta,
-    .lede {
-      color: var(--ft-muted);
-    }
-    ul {
-      padding-left: 1.1rem;
+      </div>
     }
   `,
 })
 export class EquipmentDetailPage implements OnInit {
   private readonly api = inject(FoodtechApi);
   private readonly route = inject(ActivatedRoute);
+  readonly i18n = inject(LocaleStore);
 
   readonly detail = signal<EquipmentDetail | null>(null);
   readonly error = signal<string | null>(null);
+  readonly selectedUrl = signal<string | null>(null);
 
   ngOnInit(): void {
     const key = this.route.snapshot.paramMap.get('key') ?? '';
     this.api.getEquipment(key).subscribe({
       next: (value) => this.detail.set(value),
-      error: () => this.error.set('Equipment not found.'),
+      error: () => this.error.set(this.i18n.t('notFound')),
     });
   }
 
-  primaryImage(item: EquipmentDetail): string {
+  fallbackImage(item: EquipmentDetail): string {
     const primary = item.images.find((image) => image.is_primary) ?? item.images[0];
-    return primary?.url ?? '';
+    return primary?.url || '/images/no-image.png';
   }
 }
