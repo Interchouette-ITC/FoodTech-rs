@@ -44,6 +44,18 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/my-equipment/my-equipment-page').then((m) => m.MyEquipmentPage),
       },
+      {
+        path: 'my-equipment/new',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./pages/my-equipment/equipment-edit-page').then((m) => m.EquipmentEditPage),
+      },
+      {
+        path: 'my-equipment/:id/edit',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./pages/my-equipment/equipment-edit-page').then((m) => m.EquipmentEditPage),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

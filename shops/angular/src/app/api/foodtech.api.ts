@@ -5,6 +5,8 @@ import { ApiClient } from './api-client';
 import {
   EquipmentDetail,
   EquipmentListResponse,
+  EquipmentWriteBody,
+  IdResponse,
   Lookups,
   MeResponse,
   TokenResponse,
@@ -72,5 +74,36 @@ export class FoodtechApi {
 
   listMyEquipment(): Observable<EquipmentListResponse> {
     return this.api.http.get<EquipmentListResponse>(this.api.url('/v1/me/equipment'));
+  }
+
+  getMyEquipment(id: number): Observable<EquipmentDetail> {
+    return this.api.http.get<EquipmentDetail>(this.api.url(`/v1/me/equipment/${id}`));
+  }
+
+  createMyEquipment(body: EquipmentWriteBody): Observable<IdResponse> {
+    return this.api.http.post<IdResponse>(this.api.url('/v1/me/equipment'), body);
+  }
+
+  updateMyEquipment(id: number, body: EquipmentWriteBody): Observable<void> {
+    return this.api.http.put<void>(this.api.url(`/v1/me/equipment/${id}`), body);
+  }
+
+  deleteMyEquipment(id: number): Observable<void> {
+    return this.api.http.delete<void>(this.api.url(`/v1/me/equipment/${id}`));
+  }
+
+  duplicateMyEquipment(id: number): Observable<IdResponse> {
+    return this.api.http.post<IdResponse>(this.api.url(`/v1/me/equipment/${id}/duplicate`), {});
+  }
+
+  addMyEquipmentImage(
+    id: number,
+    body: { url: string; alt_text?: string; is_primary?: boolean },
+  ): Observable<IdResponse> {
+    return this.api.http.post<IdResponse>(this.api.url(`/v1/me/equipment/${id}/images`), body);
+  }
+
+  deleteMyEquipmentImage(id: number, imageId: number): Observable<void> {
+    return this.api.http.delete<void>(this.api.url(`/v1/me/equipment/${id}/images/${imageId}`));
   }
 }
