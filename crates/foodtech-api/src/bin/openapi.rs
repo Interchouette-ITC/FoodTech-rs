@@ -12,6 +12,8 @@ fn main() -> ExitCode {
     }
     for path in [
         "/v1/equipment",
+        "/v1/i18n/{locale}",
+        "/v1/i18n/locale",
         "/v1/me/equipment",
         "/v1/me/manufacturer",
         "/v1/me/contact-requests",

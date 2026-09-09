@@ -42,6 +42,86 @@
         }
       }
     },
+    "/v1/i18n/{locale}": {
+      "get": {
+        "summary": "UI message catalogue for a locale",
+        "operationId": "getI18nCatalogue",
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["ru", "fr"]
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["shop", "admin"],
+              "default": "shop"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catalogue dump",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/I18nCatalogueResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid locale or domain"
+          }
+        }
+      }
+    },
+    "/v1/i18n/locale": {
+      "put": {
+        "summary": "Set sticky locale cookie",
+        "operationId": "putI18nLocale",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetLocaleBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Locale cookie set",
+            "headers": {
+              "Set-Cookie": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetLocaleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body"
+          }
+        }
+      }
+    },
     "/v1/equipment": {
       "get": {
         "summary": "List published equipment",
@@ -1004,6 +1084,51 @@
             "type": "string"
           },
           "product": {
+            "type": "string"
+          }
+        }
+      },
+      "I18nCatalogueResponse": {
+        "type": "object",
+        "required": [
+          "locale",
+          "domain",
+          "messages"
+        ],
+        "properties": {
+          "locale": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "messages": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SetLocaleBody": {
+        "type": "object",
+        "required": [
+          "locale"
+        ],
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": ["ru", "fr"]
+          }
+        }
+      },
+      "SetLocaleResponse": {
+        "type": "object",
+        "required": [
+          "locale"
+        ],
+        "properties": {
+          "locale": {
             "type": "string"
           }
         }

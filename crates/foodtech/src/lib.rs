@@ -12,6 +12,7 @@ use serenade_bundle::{BundleError, FrameworkBundle, FrameworkExtension, build_co
 use serenade_config::Config;
 use serenade_di::Container;
 use serenade_kernel::{App, Application, Environment, KernelPhase};
+use serenade_translation::{TranslationBundle, TranslationExtension};
 
 pub use bundle::{FOODTECH_BUNDLE, FoodtechBundle, FoodtechExtension};
 
@@ -25,6 +26,9 @@ static KERNEL_STATUS: OnceLock<&'static str> = OnceLock::new();
 
 /// Relative packages directory under the product root.
 pub const PACKAGES_DIR: &str = "config/packages";
+
+/// Relative message catalogue directory under the product root.
+pub const TRANSLATIONS_DIR: &str = "translations";
 
 /// Environment variable for `APP_ENV` (Serenade habit).
 pub const APP_ENV: &str = "APP_ENV";
@@ -117,13 +121,20 @@ pub fn boot_kernel(product_root: &Path) -> Result<FoodtechKernel, BundleError> {
     let mut app = App::new(environment.clone());
     app.register_bundle(FoodtechBundle)?;
     app.register_bundle(FrameworkBundle)?;
+    app.register_bundle(TranslationBundle)?;
     app.boot()?;
 
     let packages = packages_dir(product_root);
+    let translations_dir = product_root.join(TRANSLATIONS_DIR);
+    let translation_extension = TranslationExtension::new().with_paths(vec![translations_dir]);
     let (config, container) = build_container(
         Some(packages.as_path()),
         environment.as_str(),
-        &[&FrameworkExtension, &FoodtechExtension],
+        &[
+            &FrameworkExtension,
+            &FoodtechExtension,
+            &translation_extension,
+        ],
     )?;
 
     let _ = KERNEL_STATUS.set(SERENADE_KERNEL_BOOTED);
@@ -156,6 +167,19 @@ pub fn ensure_default_packages(product_root: &Path) -> std::io::Result<()> {
     let foodtech = packages.join("foodtech.toml");
     if !foodtech.is_file() {
         std::fs::write(&foodtech, "[foodtech]\nname = \"FoodTech-rs\"\n")?;
+    }
+    let translation = packages.join("translation.toml");
+    if !translation.is_file() {
+        std::fs::write(
+            &translation,
+            "[translation]\ndefault_locale = \"ru\"\nfallbacks = [\"ru\"]\npaths = []\n",
+        )?;
+    }
+    let translations = product_root.join(TRANSLATIONS_DIR);
+    std::fs::create_dir_all(&translations)?;
+    let stub = translations.join("shop.ru.toml");
+    if !stub.is_file() {
+        std::fs::write(&stub, "brand = \"FoodTech\"\n")?;
     }
     Ok(())
 }
