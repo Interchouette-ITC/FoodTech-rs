@@ -4,10 +4,6 @@ coverage/
 .env
 *.swp
 
-# Cursor nest and worker auth (never commit)
-.cursor/
-.github_credentials
-
 # Reference C# clone (local only)
 /FoodTech_ref/
 
