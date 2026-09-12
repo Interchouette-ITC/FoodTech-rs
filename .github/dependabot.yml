@@ -12,6 +12,30 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+  - package-ecosystem: npm
+    directory: /shops/angular
+    schedule:
+      interval: weekly
+      day: monday
+    reviewers:
+      - gRoussac
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+  - package-ecosystem: npm
+    directory: /admin/angular
+    schedule:
+      interval: weekly
+      day: monday
+    reviewers:
+      - gRoussac
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -61,9 +61,9 @@ jobs:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
         if: needs.changes.outputs.code == 'true'
-      - name: lint + test + rustdoc
+      - name: lint + test + rustdoc + openapi
         if: needs.changes.outputs.code == 'true'
-        run: make ci
+        run: make lint && make test && make doc && make openapi-check
       - name: Github pages
         if: >-
           needs.changes.outputs.code == 'true'

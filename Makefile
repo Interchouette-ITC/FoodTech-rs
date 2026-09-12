@@ -8,7 +8,10 @@ FOODTECH_BIND ?= 127.0.0.1:8080
 DATABASE_URL ?= postgres://foodtech:foodtech@127.0.0.1:5433/foodtech
 COMPOSE ?= docker compose -f docker/compose.yml
 
-.PHONY: help fmt format lint test coverage audit deny doc doc-open doc-clean openapi openapi-check run-api shop-angular admin-angular angular-ci db-up db-down db-wait db-migrate db-seed ci
+.PHONY: help fmt format lint test coverage coverage-summary coverage-html tarpaulin \
+	machete outdated fuzz fuzz-build geiger audit deny audit-npm audit-all \
+	doc doc-open doc-clean openapi openapi-check run-api shop-angular admin-angular \
+	angular-ci db-up db-down db-wait db-migrate db-seed ci
 
 .DEFAULT_GOAL := help
 
@@ -17,21 +20,24 @@ help:
 	@echo "  make fmt / format   cargo fmt --check / cargo fmt"
 	@echo "  make lint           fmt check + clippy (workspace)"
 	@echo "  make test           cargo test --workspace"
-	@echo "  make coverage       cargo llvm-cov → coverage/lcov.info"
+	@echo "  make coverage       cargo llvm-cov --locked → coverage/lcov.info"
+	@echo "  make coverage-summary / coverage-html / tarpaulin  local coverage"
+	@echo "  make machete / outdated / geiger  local supply-chain reports"
+	@echo "  make fuzz / fuzz-build  nightly cargo-fuzz (needs fuzz/)"
 	@echo "  make doc            rustdoc → docs/api-rust/"
-	@echo "  make audit          cargo audit"
-	@echo "  make deny           cargo deny check"
+	@echo "  make audit / deny   cargo audit / cargo deny check"
+	@echo "  make audit-npm      npm audit --audit-level=high (shop + admin)"
 	@echo "  make run-api        Serenade listen on FOODTECH_BIND ($(FOODTECH_BIND))"
 	@echo "  make shop-angular   ng serve public shop (port 4242)"
 	@echo "  make admin-angular  ng serve admin back-office (port 4243)"
-	@echo "  make angular-ci     format + lint + vitest + build (shop and admin)"
+	@echo "  make angular-ci     format + lint + vitest + build + npm audit"
 	@echo "  make db-up          start local Postgres (compose, host :5433)"
 	@echo "  make db-down        stop local Postgres"
 	@echo "  make db-migrate     apply SQLx migrations"
 	@echo "  make db-seed        migrate + idempotent catalog/admin seed"
 	@echo "  make openapi        regenerate openapi/openapi.json (when wired)"
 	@echo "  make openapi-check  diff committed OpenAPI dump"
-	@echo "  make ci             lint + test + doc"
+	@echo "  make ci             lint + test + doc + openapi-check + audit + deny"
 
 fmt:
 	$(CARGO) fmt --check
@@ -47,9 +53,45 @@ test:
 
 coverage:
 	mkdir -p coverage
-	RUSTUP_TOOLCHAIN=stable $(CARGO) llvm-cov --workspace --lcov \
+	RUSTUP_TOOLCHAIN=stable $(CARGO) llvm-cov --workspace --locked --lcov \
 		--ignore-filename-regex 'scripts/' \
 		--output-path coverage/lcov.info
+
+coverage-summary:
+	RUSTUP_TOOLCHAIN=stable $(CARGO) llvm-cov --workspace --locked --summary-only \
+		--ignore-filename-regex 'scripts/'
+
+coverage-html:
+	mkdir -p coverage
+	RUSTUP_TOOLCHAIN=stable $(CARGO) llvm-cov --workspace --locked --html \
+		--ignore-filename-regex 'scripts/' \
+		--output-dir coverage/html
+
+tarpaulin:
+	mkdir -p coverage/tarpaulin
+	$(CARGO) tarpaulin --workspace --locked \
+		--exclude-files 'scripts/*' \
+		--out Html --out Xml --output-dir coverage/tarpaulin
+
+machete:
+	$(CARGO) machete
+
+outdated:
+	$(CARGO) outdated --workspace
+
+FUZZ_TARGET ?=
+FUZZ_TIME ?= 10
+
+fuzz-build:
+	@test -d fuzz || (echo "no fuzz/; skip or add a cargo-fuzz workspace"; exit 1)
+	cargo +nightly fuzz build
+
+fuzz:
+	@test -n "$(FUZZ_TARGET)" || (echo "set FUZZ_TARGET=…"; exit 1)
+	cargo +nightly fuzz run $(FUZZ_TARGET) -- -max_total_time=$(FUZZ_TIME)
+
+geiger:
+	$(CARGO) geiger --workspace || true
 
 audit:
 	# RUSTSEC-2026-0258: actix-http 3.x pins h2 0.3; fix is only on h2 >= 0.4.16.
@@ -57,6 +99,17 @@ audit:
 
 deny:
 	$(CARGO) deny check
+
+audit-npm:
+	@set -e; \
+	for d in shops/angular admin/angular; do \
+		echo "==> $$d"; \
+		cd $(CURDIR)/$$d; \
+		if [ ! -d node_modules ]; then npm ci --no-fund --no-audit; fi; \
+		npm audit --audit-level=high; \
+	done
+
+audit-all: audit deny audit-npm
 
 doc:
 	RUSTDOCFLAGS='-D warnings' $(CARGO) doc --workspace --no-deps
@@ -96,11 +149,13 @@ admin-angular:
 
 angular-ci:
 	npm --prefix shops/angular ci --no-fund --no-audit
+	npm --prefix shops/angular audit --audit-level=high
 	npm --prefix shops/angular run format:check
 	npm --prefix shops/angular run lint
 	npm --prefix shops/angular test -- --watch=false
 	npm --prefix shops/angular run build
 	npm --prefix admin/angular ci --no-fund --no-audit
+	npm --prefix admin/angular audit --audit-level=high
 	npm --prefix admin/angular run format:check
 	npm --prefix admin/angular run lint
 	npm --prefix admin/angular test -- --watch=false
@@ -132,4 +187,4 @@ openapi:
 openapi-check: openapi
 	@test -f "$(OPENAPI_OUT)" || (echo "missing $(OPENAPI_OUT)"; exit 1)
 
-ci: lint test doc openapi-check
+ci: lint test doc openapi-check audit deny
