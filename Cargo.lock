@@ -2861,7 +2861,7 @@ dependencies = [
 [[package]]
 name = "serenade-bundle"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "serenade-config",
  "serenade-console",
@@ -2875,7 +2875,7 @@ dependencies = [
 [[package]]
 name = "serenade-config"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "dotenvy",
  "serde_json",
@@ -2888,7 +2888,7 @@ dependencies = [
 [[package]]
 name = "serenade-console"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "clap",
  "crossterm 0.28.1",
@@ -2902,7 +2902,7 @@ dependencies = [
 [[package]]
 name = "serenade-di"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "serde",
  "thiserror 2.0.20",
@@ -2911,7 +2911,7 @@ dependencies = [
 [[package]]
 name = "serenade-event"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "serde",
  "serenade-di",
@@ -2921,7 +2921,7 @@ dependencies = [
 [[package]]
 name = "serenade-http"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "thiserror 2.0.20",
 ]
@@ -2929,7 +2929,7 @@ dependencies = [
 [[package]]
 name = "serenade-http-actix"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "actix-web",
  "serenade-http",
@@ -2938,7 +2938,7 @@ dependencies = [
 [[package]]
 name = "serenade-kernel"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "serde",
  "thiserror 2.0.20",
@@ -2947,7 +2947,7 @@ dependencies = [
 [[package]]
 name = "serenade-security"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "getrandom 0.3.4",
  "hmac 0.12.1",
@@ -2960,7 +2960,7 @@ dependencies = [
 [[package]]
 name = "serenade-translation"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#47219eb3fb9fcf3914c38bbde861191d1bf98647"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#0b7b0dac600e283e19aa2a0317c45d9474dc74a7"
 dependencies = [
  "icu_calendar",
  "icu_datetime",
@@ -3402,7 +3402,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.4",
  "windows-sys 0.61.2",
