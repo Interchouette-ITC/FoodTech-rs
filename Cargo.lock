@@ -770,6 +770,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "790eea4361631c5e7d22598ecd5723ff611904e3344ce8720784c93e3d83d40b"
 
 [[package]]
+name = "cron"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5877d3fbf742507b66bc2a1945106bd30dd8504019d596901ddd012a4dd01740"
+dependencies = [
+ "chrono",
+ "once_cell",
+ "winnow 0.6.26",
+]
+
+[[package]]
 name = "crossbeam-queue"
 version = "0.3.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3158,7 +3169,7 @@ dependencies = [
 [[package]]
 name = "serenade-bundle"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "serenade-config",
  "serenade-console",
@@ -3169,14 +3180,16 @@ dependencies = [
  "serenade-kernel",
  "serenade-lock",
  "serenade-mailer",
+ "serenade-notifier",
  "serenade-rate-limiter",
+ "serenade-scheduler",
  "thiserror 2.0.20",
 ]
 
 [[package]]
 name = "serenade-config"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "dotenvy",
  "serde_json",
@@ -3189,7 +3202,7 @@ dependencies = [
 [[package]]
 name = "serenade-console"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "clap",
  "crossterm 0.28.1",
@@ -3203,7 +3216,7 @@ dependencies = [
 [[package]]
 name = "serenade-di"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "serde",
  "thiserror 2.0.20",
@@ -3212,7 +3225,7 @@ dependencies = [
 [[package]]
 name = "serenade-event"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "serde",
  "serenade-di",
@@ -3222,7 +3235,7 @@ dependencies = [
 [[package]]
 name = "serenade-http"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "thiserror 2.0.20",
 ]
@@ -3230,7 +3243,7 @@ dependencies = [
 [[package]]
 name = "serenade-http-actix"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "actix-web",
  "serenade-http",
@@ -3239,7 +3252,7 @@ dependencies = [
 [[package]]
 name = "serenade-http-client"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "reqwest",
  "serenade-di",
@@ -3249,7 +3262,7 @@ dependencies = [
 [[package]]
 name = "serenade-kernel"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "serde",
  "thiserror 2.0.20",
@@ -3258,7 +3271,7 @@ dependencies = [
 [[package]]
 name = "serenade-lock"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "getrandom 0.3.4",
  "serenade-di",
@@ -3268,7 +3281,7 @@ dependencies = [
 [[package]]
 name = "serenade-mailer"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "lettre",
  "serenade-di",
@@ -3276,9 +3289,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "serenade-notifier"
+version = "0.1.0"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
+dependencies = [
+ "serenade-di",
+ "thiserror 2.0.20",
+]
+
+[[package]]
 name = "serenade-rate-limiter"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "serenade-di",
  "serenade-http",
@@ -3286,9 +3308,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "serenade-scheduler"
+version = "0.1.0"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
+dependencies = [
+ "chrono",
+ "cron",
+ "serenade-console",
+ "serenade-di",
+ "serenade-kernel",
+ "thiserror 2.0.20",
+]
+
+[[package]]
 name = "serenade-security"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "argon2",
  "getrandom 0.3.4",
@@ -3303,7 +3338,7 @@ dependencies = [
 [[package]]
 name = "serenade-session"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "getrandom 0.3.4",
  "serenade-http",
@@ -3313,7 +3348,7 @@ dependencies = [
 [[package]]
 name = "serenade-translation"
 version = "0.1.0"
-source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#24eb77ec74471843a68e7e4e152c2245047aefc8"
+source = "git+https://github.com/Interchouette-ITC/Serenade.git?branch=dev#aefc3801dedd3b07471753ffd1cbe29397201d8d"
 dependencies = [
  "icu_calendar",
  "icu_datetime",
@@ -3764,7 +3799,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix 1.1.4",
  "windows-sys 0.61.2",
@@ -4048,7 +4083,7 @@ dependencies = [
  "serde_spanned",
  "toml_datetime",
  "toml_write",
- "winnow",
+ "winnow 0.7.15",
 ]
 
 [[package]]
@@ -4268,9 +4303,9 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
 
 [[package]]
 name = "uuid"
-version = "1.26.0"
+version = "1.26.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5772d71c9be8a8a6ac2117d949c5b224c1b72241bb611d9a3012edcf8af7812"
+checksum = "2ef6dac1e96601b4fb3acccccff2139741fcb757cb9a36089bf5be91cfb285ce"
 dependencies = [
  "atomic",
  "getrandom 0.4.3",
@@ -4663,6 +4698,15 @@ name = "windows_x86_64_msvc"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+
+[[package]]
+name = "winnow"
+version = "0.6.26"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1e90edd2ac1aa278a5c4599b1d89cf03074b610800f866d4026dc199d7929a28"
+dependencies = [
+ "memchr",
+]
 
 [[package]]
 name = "winnow"
