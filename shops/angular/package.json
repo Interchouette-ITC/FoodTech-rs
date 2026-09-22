@@ -23,7 +23,7 @@
     "@angular/compiler": "22.1.6",
     "@angular/core": "22.1.7",
     "@angular/forms": "22.1.6",
-    "@angular/platform-browser": "22.1.6",
+    "@angular/platform-browser": "22.1.7",
     "@angular/router": "22.1.6",
     "bootstrap": "5.3",
     "bootstrap-icons": "1.13",
