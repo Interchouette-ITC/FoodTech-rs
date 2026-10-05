@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["APP_ENV","FOODTECH_BUNDLE","PACKAGES_DIR","SERENADE_KERNEL_BOOTED","SERENADE_KERNEL_PENDING"],"fn":["boot_kernel","ensure_default_packages","kernel_status","packages_dir"],"struct":["FoodtechBundle","FoodtechExtension","FoodtechKernel"]};
+window.SIDEBAR_ITEMS = {"constant":["APP_ENV","FOODTECH_BUNDLE","PACKAGES_DIR","SERENADE_KERNEL_BOOTED","SERENADE_KERNEL_PENDING","TRANSLATIONS_DIR"],"fn":["boot_kernel","ensure_default_packages","kernel_status","packages_dir"],"struct":["FoodtechBundle","FoodtechExtension","FoodtechKernel"]};

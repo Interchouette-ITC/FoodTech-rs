@@ -1,5 +1,5 @@
 # Rust API documentation (rustdoc)
 
-Generate with `make doc`, then open [`index.html`](index.html).
+Open [`foodtech/index.html`](foodtech/index.html) (root [`index.html`](index.html) redirects there).
 
 Workspace crates: `foodtech`, `foodtech-domain`, `foodtech-persist`, `foodtech-api`.
