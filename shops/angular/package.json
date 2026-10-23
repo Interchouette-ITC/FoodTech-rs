@@ -23,7 +23,7 @@
     "@angular/compiler": "22.2.2",
     "@angular/core": "22.2.2",
     "@angular/forms": "22.2.2",
-    "@angular/platform-browser": "22.2.2",
+    "@angular/platform-browser": "22.2.3",
     "@angular/router": "22.2.2",
     "bootstrap": "5.3",
     "bootstrap-icons": "1.13",
@@ -32,11 +32,11 @@
   },
   "devDependencies": {
     "@angular-eslint/builder": "^22.2.0",
-    "@angular/build": "22.2.2",
+    "@angular/build": "22.2.3",
     "@angular/cli": "22.2.2",
     "@angular/compiler-cli": "22.2.3",
     "@eslint/js": "^10.0.1",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.12",
     "angular-eslint": "^22.2.0",
     "eslint": "^10.10.0",
     "eslint-config-prettier": "^10.1.8",
@@ -44,7 +44,7 @@
     "prettier": "^3.9.9",
     "typescript": "~6.0.0",
     "typescript-eslint": "^8.71.1",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
