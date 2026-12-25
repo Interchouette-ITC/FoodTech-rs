@@ -1,2 +1,2 @@
-window.ALL_CRATES = ["foodtech","foodtech_api","foodtech_domain","foodtech_migrate","foodtech_openapi","foodtech_persist","foodtech_seed"];
-//{"start":21,"fragment_lengths":[10,15,18,19,19,19,16]}
+window.ALL_CRATES = [{"c":"foodtech"},{"c":"foodtech_api"},{"c":"foodtech_domain"},{"c":"foodtech_migrate"},{"c":"foodtech_openapi"},{"c":"foodtech_persist"},{"c":"foodtech_seed"}];
+//{"start":21,"fragment_lengths":[16,21,24,25,25,25,22]}
