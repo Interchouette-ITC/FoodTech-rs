@@ -125,4 +125,18 @@ mod tests {
         };
         assert!(validate_contact(&body).is_err());
     }
+
+    #[test]
+    fn validate_rejects_invalid_email() {
+        let body = ContactRequestBody {
+            equipment_id: None,
+            name: "Jane".into(),
+            email: Some("not-an-email".into()),
+            phone: None,
+            company: None,
+            message: None,
+            source_url: None,
+        };
+        assert!(matches!(validate_contact(&body), Err("email is invalid")));
+    }
 }
