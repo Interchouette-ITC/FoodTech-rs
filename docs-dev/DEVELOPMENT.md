@@ -54,7 +54,7 @@ POST /v1/auth/logout   # Authorization: Bearer <token>
 GET  /v1/auth/me       # Authorization: Bearer <token>
 ```
 
-Seeded admin: `admin@foodtech.com` / `Admin123!` (dev only).
+Initial admin is created on seed only when `ADMIN_EMAIL` and `ADMIN_PASSWORD` are both set.
 
 Public catalog:
 

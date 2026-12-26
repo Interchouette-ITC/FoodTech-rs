@@ -58,7 +58,7 @@ export class LoginPage {
   private readonly router = inject(Router);
   readonly i18n = inject(LocaleStore);
 
-  email = 'admin@foodtech.com';
+  email = '';
   password = '';
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);
