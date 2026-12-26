@@ -64,10 +64,8 @@ fn validate_contact(req: &ContactRequestBody) -> Result<NewContactRequest, &'sta
     if email.is_none() && phone.is_none() {
         return Err("email or phone is required");
     }
-    if let Some(ref mail) = email {
-        if !mail.contains('@') {
-            return Err("email is invalid");
-        }
+    if email.as_ref().is_some_and(|mail| !mail.contains('@')) {
+        return Err("email is invalid");
     }
     if let Some(ref phone_value) = phone {
         let digits = phone_value.chars().filter(char::is_ascii_digit).count();
