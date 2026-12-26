@@ -26,3 +26,5 @@ coverage:
 ignore:
   - "scripts"
   - "crates/foodtech-api/src/main.rs"
+  - "crates/foodtech-persist/src/bin/migrate.rs"
+  - "crates/foodtech-persist/src/bin/seed.rs"

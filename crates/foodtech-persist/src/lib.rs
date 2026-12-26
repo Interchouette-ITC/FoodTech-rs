@@ -209,4 +209,44 @@ mod tests {
             Some(("a@example.com".to_owned(), "pw".to_owned()))
         );
     }
+
+    static ADMIN_ENV_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+    fn dead_pool() -> PgPool {
+        PgPoolOptions::new()
+            .max_connections(1)
+            .acquire_timeout(std::time::Duration::from_millis(200))
+            .connect_lazy("postgres://foodtech:foodtech@127.0.0.1:1/foodtech")
+            .expect("lazy pool")
+    }
+
+    fn clear_admin_env() {
+        // SAFETY: tests serialize env mutation with ADMIN_ENV_LOCK.
+        unsafe {
+            std::env::remove_var("ADMIN_EMAIL");
+            std::env::remove_var("ADMIN_PASSWORD");
+        }
+    }
+
+    #[tokio::test]
+    async fn seed_admin_user_skips_when_credentials_unset() {
+        let _guard = ADMIN_ENV_LOCK.lock().await;
+        clear_admin_env();
+        seed_admin_user(&dead_pool())
+            .await
+            .expect("skip without credentials");
+    }
+
+    #[tokio::test]
+    async fn seed_admin_user_reports_dead_pool_when_credentials_set() {
+        let _guard = ADMIN_ENV_LOCK.lock().await;
+        // SAFETY: tests serialize env mutation with ADMIN_ENV_LOCK.
+        unsafe {
+            std::env::set_var("ADMIN_EMAIL", "admin@example.com");
+            std::env::set_var("ADMIN_PASSWORD", "sample-test-passphrase");
+        }
+        let err = seed_admin_user(&dead_pool()).await.expect_err("dead pool");
+        clear_admin_env();
+        assert!(matches!(err, PersistError::Sqlx(_)));
+    }
 }
