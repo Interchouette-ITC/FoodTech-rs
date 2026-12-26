@@ -96,7 +96,13 @@ geiger:
 audit:
 	# RUSTSEC-2026-0258: actix-http 3.x pins h2 0.3; fix is only on h2 >= 0.4.16.
 	# RUSTSEC-2026-0594: actix-web 4 default cookies still depend on cookie 0.16.
-	$(CARGO) audit --ignore RUSTSEC-2026-0258 --ignore RUSTSEC-2026-0594
+	# RUSTSEC-2026-0543: chrono unmaintained; required by sqlx and session timestamps.
+	# RUSTSEC-2024-0449: unsafe-libyaml unmaintained; pulled by serde_yaml via serenade-config.
+	$(CARGO) audit \
+		--ignore RUSTSEC-2026-0258 \
+		--ignore RUSTSEC-2026-0594 \
+		--ignore RUSTSEC-2026-0543 \
+		--ignore RUSTSEC-2024-0449
 
 deny:
 	$(CARGO) deny check
