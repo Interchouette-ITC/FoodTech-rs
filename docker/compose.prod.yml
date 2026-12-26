@@ -21,14 +21,14 @@ services:
       - foodtech-internal
 
   foodtech-db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_USER: foodtech
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: foodtech
     volumes:
-      - foodtech-pgdata:/var/lib/postgresql/data
+      - foodtech-pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U foodtech -d foodtech"]
       interval: 5s

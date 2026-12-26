@@ -64,10 +64,8 @@ fn validate_contact(req: &ContactRequestBody) -> Result<NewContactRequest, &'sta
     if email.is_none() && phone.is_none() {
         return Err("email or phone is required");
     }
-    if let Some(ref mail) = email {
-        if !mail.contains('@') {
-            return Err("email is invalid");
-        }
+    if email.as_ref().is_some_and(|mail| !mail.contains('@')) {
+        return Err("email is invalid");
     }
     if let Some(ref phone_value) = phone {
         let digits = phone_value.chars().filter(char::is_ascii_digit).count();
@@ -126,5 +124,19 @@ mod tests {
             source_url: None,
         };
         assert!(validate_contact(&body).is_err());
+    }
+
+    #[test]
+    fn validate_rejects_invalid_email() {
+        let body = ContactRequestBody {
+            equipment_id: None,
+            name: "Jane".into(),
+            email: Some("not-an-email".into()),
+            phone: None,
+            company: None,
+            message: None,
+            source_url: None,
+        };
+        assert!(matches!(validate_contact(&body), Err("email is invalid")));
     }
 }

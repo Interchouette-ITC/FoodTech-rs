@@ -1,8 +1,6 @@
 //! Auth persistence: users, password verify, opaque sessions.
 
-use argon2::{Argon2, PasswordHash, PasswordVerifier};
-use password_hash::{PasswordHasher, SaltString};
-use rand_core::OsRng;
+use argon2::{Argon2, PasswordHasher, PasswordVerifier, password_hash::phc::PasswordHash};
 use sha2::{Digest, Sha256};
 use sqlx::postgres::PgPool;
 use uuid::Uuid;
@@ -39,9 +37,8 @@ pub struct AuthUser {
 ///
 /// Returns [`PersistError::PasswordHash`] when hashing fails.
 pub fn hash_password(password: &str) -> Result<String, PersistError> {
-    let salt = SaltString::generate(&mut OsRng);
     Argon2::default()
-        .hash_password(password.as_bytes(), &salt)
+        .hash_password(password.as_bytes())
         .map(|hash| hash.to_string())
         .map_err(|error| PersistError::PasswordHash(error.to_string()))
 }
