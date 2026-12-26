@@ -74,8 +74,8 @@ SELECT
     'Planetary Mixer PM-200',
     'planetary-mixer-pm-200',
     'PM-200',
-    'Industrial planetary mixer for dairy and bakery batches.',
-    'Sample published listing used for local catalog smoke tests.',
+    'Stainless steel planetary mixer with a 200 L bowl for dough, batters, creams and fillings.',
+    'The PM-200 is a floor-standing planetary mixer for bakeries, pastry shops and food production kitchens. Its 200 L stainless steel bowl and three-speed planetary drive handle bread and pizza dough, sponge batters, buttercreams and fruit fillings. The bowl is raised and lowered by a motorised lift, and the safety guard stops the drive when opened. Supplied with a dough hook, flat beater and wire whisk.',
     i.id,
     c.id,
     m.id,
@@ -85,7 +85,7 @@ SELECT
 FROM industry i
 CROSS JOIN equipment_category c
 CROSS JOIN manufacturer m
-WHERE i.slug = 'dairy'
+WHERE i.slug = 'bakery'
   AND c.slug = 'mixers'
   AND m.name = 'Nordic Food Machines'
   AND NOT EXISTS (
@@ -93,7 +93,7 @@ WHERE i.slug = 'dairy'
   );
 
 INSERT INTO equipment_image (equipment_id, url, alt_text, is_primary, sort_order)
-SELECT e.id, '/images/no-image.png', 'Planetary Mixer PM-200', TRUE, 1
+SELECT e.id, '/images/planetary-mixer-pm-200.jpg', 'Stainless steel planetary mixer PM-200 with a 200 L bowl', TRUE, 1
 FROM equipment e
 WHERE e.slug = 'planetary-mixer-pm-200'
   AND NOT EXISTS (
@@ -119,5 +119,51 @@ SELECT e.id, ep.id
 FROM equipment e
 CROSS JOIN end_product ep
 WHERE e.slug = 'planetary-mixer-pm-200'
-  AND ep.slug IN ('yogurt', 'cheese')
+  AND ep.slug IN ('bread')
 ON CONFLICT DO NOTHING;
+
+-- Demo content refresh for the PM-200 sample listing. Runs on every start, so
+-- existing rows are brought in line with the seed above without creating duplicates.
+UPDATE equipment
+SET short_description = 'Stainless steel planetary mixer with a 200 L bowl for dough, batters, creams and fillings.',
+    description = 'The PM-200 is a floor-standing planetary mixer for bakeries, pastry shops and food production kitchens. Its 200 L stainless steel bowl and three-speed planetary drive handle bread and pizza dough, sponge batters, buttercreams and fruit fillings. The bowl is raised and lowered by a motorised lift, and the safety guard stops the drive when opened. Supplied with a dough hook, flat beater and wire whisk.',
+    industry_id = (SELECT id FROM industry WHERE slug = 'bakery'),
+    updated_at = NOW()
+WHERE slug = 'planetary-mixer-pm-200';
+
+UPDATE equipment_image
+SET url = '/images/planetary-mixer-pm-200.jpg',
+    alt_text = 'Stainless steel planetary mixer PM-200 with a 200 L bowl'
+WHERE url = '/images/no-image.png'
+  AND equipment_id = (SELECT id FROM equipment WHERE slug = 'planetary-mixer-pm-200');
+
+DELETE FROM equipment_end_product
+WHERE equipment_id = (SELECT id FROM equipment WHERE slug = 'planetary-mixer-pm-200')
+  AND end_product_id IN (SELECT id FROM end_product WHERE slug IN ('yogurt', 'cheese'));
+
+INSERT INTO equipment_end_product (equipment_id, end_product_id)
+SELECT e.id, ep.id
+FROM equipment e
+CROSS JOIN end_product ep
+WHERE e.slug = 'planetary-mixer-pm-200'
+  AND ep.slug = 'bread'
+ON CONFLICT DO NOTHING;
+
+INSERT INTO equipment_spec (equipment_id, spec_key, spec_value, unit, sort_order)
+SELECT e.id, v.spec_key, v.spec_value, v.unit, v.sort_order
+FROM equipment e
+CROSS JOIN (VALUES
+    ('Motor power', '5.5', 'kW', 2),
+    ('Power supply', '400 V, 3-phase, 50 Hz', NULL, 3),
+    ('Speeds', '3 (planetary drive)', NULL, 4),
+    ('Bowl material', 'Stainless steel AISI 304', NULL, 5),
+    ('Standard attachments', 'Dough hook, flat beater, wire whisk', NULL, 6),
+    ('Bowl lift', 'Motorised', NULL, 7),
+    ('Dimensions (L x W x H)', '1450 x 950 x 1750', 'mm', 8),
+    ('Weight', '620', 'kg', 9)
+) AS v(spec_key, spec_value, unit, sort_order)
+WHERE e.slug = 'planetary-mixer-pm-200'
+  AND NOT EXISTS (
+      SELECT 1 FROM equipment_spec s
+      WHERE s.equipment_id = e.id AND s.spec_key = v.spec_key
+  );
