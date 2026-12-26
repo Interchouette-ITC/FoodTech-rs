@@ -70,13 +70,11 @@ Open the shop: **[http://127.0.0.1:4242/](http://127.0.0.1:4242/)**
 
 The shop talks to the API through a local proxy (`/api` → port 8080). You do not configure that by hand for the default setup.
 
-## Demo login (dev only)
+## Admin user setup
 
-After `make db-seed`:
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the environment before running `make db-seed` to create an initial admin/staff account. No default admin password is shipped.
 
-| Role          | Email                | Password    |
-| ------------- | -------------------- | ----------- |
-| Admin / staff | `admin@foodtech.com` | `Admin123!` |
+For production Docker builds, pass the non-default admin base path via `--build-arg ADMIN_BASE_PATH=<segment>` (configured in `.env`).
 
 Register a normal user from the shop **Registration** page if you want a manufacturer-style account.
 

@@ -15,7 +15,7 @@ npm start
 # http://127.0.0.1:4243
 ```
 
-Staff login uses seeded `admin@foodtech.com` (see seed docs). Roles accepted:
+Staff login uses an admin account created via `ADMIN_EMAIL` and `ADMIN_PASSWORD` when seeding. Roles accepted:
 `Admin`, `Moderator`, `Manager`.
 
 Dev proxy: `/api/*` → API root (`FOODTECH_BIND`, default `127.0.0.1:8080`).
